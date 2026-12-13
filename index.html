@@ -31,6 +31,7 @@
   <script>(function(h,w){h.classList.add('js');(w.mDays=function(){var t=new Date(),n=Math.round((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n<0)h.classList.add('m-expired');else h.style.setProperty('--m-days','"\\0000a0\\0000b7\\0000a0'+(n?n+(n>1?' days':' day')+' left':'Last day')+'"')})();setTimeout(function(){w.mOK||h.classList.add('m-off')},3000)})(document.documentElement,window)</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Inline SVG sprite for crisp, zero-network official WhatsApp glyph & Lucide calendar icon -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -71,7 +72,7 @@
       </div>
 
       <!-- Three Host Lines (Equal Visual Weight, Single Official Logo Each: Mina, PowerAds, Slash) -->
-      <div class="hosts-grid" aria-label="Event hosts">
+      <div class="hosts-grid" role="group" aria-label="Event hosts">
         <div class="host-cell">
           <div class="host-cell__logo">
             <img class="logo-mina" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="88" height="22" />
@@ -83,7 +84,7 @@
           <div class="host-cell__logo">
             <span class="powerads-lockup">
               <img src="assets/img/powerads-zeus.svg" alt="PowerAds" width="20" height="20" />
-              <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
+              <span class="powerads-wordmark" aria-hidden="true">POW&Sigma;R &Lambda;DS</span>
             </span>
           </div>
           <p><strong>PowerAds:</strong> 0% fees on Meta agency ad accounts. Send $10,000, get $10,000 in your ad balance.</p>
@@ -101,27 +102,27 @@
       <div class="btn-row hero-ctas" id="hero-ctas" data-m-hero-cta>
         <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
           <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-          <span>Message us on WhatsApp</span>
+          <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
         </a>
         <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
           <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-          <span>Schedule a discovery call</span>
+          <span>Schedule a discovery call<span class="sr-only"> (opens in a new tab)</span></span>
         </a>
       </div>
 
       <div class="hero-meta">
         <p class="hero-subcta">30 minutes with Mina. Within 48 hours you have our costs in writing, next to yours.</p>
         <div class="cohost-links">
-          <a href="https://powerads.group/" target="_blank" rel="noopener noreferrer">PowerAds</a>
+          <a href="https://powerads.group/" target="_blank" rel="noopener noreferrer">PowerAds<span class="sr-only"> (opens in a new tab)</span></a>
           <span aria-hidden="true">&middot;</span>
-          <a href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Slash</a>
+          <a href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Slash<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
 
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- ==================== PHOTO STRIP (COMPACT EMPTY SLOTS FOR EVENT PHOTOS) ==================== -->
     <!--
@@ -149,7 +150,7 @@
         <p class="lead lead--bright">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
 
         <!-- 30-Day Cash Timeline Visual (Allowed Labels Only) -->
-        <div class="cash-timeline" data-m-scene="timeline" aria-label="30-day payment timeline">
+        <div class="cash-timeline" data-m-scene="timeline" role="group" aria-label="30-day payment timeline">
           <div class="cash-timeline__top">
             <span class="cash-timeline__days">30 DAYS</span>
             <span class="cash-timeline__sep" aria-hidden="true">&middot;</span>
@@ -198,9 +199,11 @@
         <div class="rate-compare">
           <div class="rate-compare__pair" data-m-scene="rate">
             <div class="rate-compare__box rate-compare__box--lender">
+              <span class="rate-compare__label">A lender</span>
               <span class="rate-compare__val">1% to 6%</span>
             </div>
             <div class="rate-compare__box rate-compare__box--mina">
+              <span class="rate-compare__label rate-compare__label--mina">Mina credit line</span>
               <span class="rate-compare__val rate-compare__val--mina">0%</span>
             </div>
           </div>
@@ -246,11 +249,11 @@
           <div class="btn-row">
             <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-              <span>Message us on WhatsApp</span>
+              <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
             <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-              <span>Schedule a discovery call</span>
+              <span>Schedule a discovery call<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
           </div>
         </div>
@@ -303,7 +306,7 @@
 
         <!-- Proof Figure: 9% to under 2% -->
         <div class="proof-card proof-card--wide">
-          <p class="proof-card__figure"><span class="proof-card__num">9%</span> <span class="proof-card__sub">to</span> <span class="proof-card__num" data-m-count="9">under 2%</span></p>
+          <p class="proof-card__figure"><span class="proof-card__num">9%</span> <span class="proof-card__sub">to</span> <span class="proof-card__num">under 2%</span></p>
           <p class="proof-card__text">One cleaning brand's return rate went from 9% to under 2%, 60 days after we reformulated its product.</p>
         </div>
       </div>
@@ -314,7 +317,7 @@
       <div class="wrap">
         <h2 data-m class="display-lg">One team to deal with instead of five</h2>
 
-        <div class="five-to-one" data-m-scene="five" aria-label="Five vendors replaced by Mina">
+        <div class="five-to-one" data-m-scene="five" role="group" aria-label="Five vendors replaced by Mina">
           <ul class="five-to-one__list">
             <li class="five-node" data-m-role>Sourcing agent</li>
             <li class="five-node" data-m-role>Factory</li>
@@ -322,8 +325,9 @@
             <li class="five-node" data-m-role>Warehouse</li>
             <li class="five-node" data-m-role>Lender</li>
           </ul>
-          <div class="five-to-one__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24">
+          <div class="five-to-one__arrow">
+            <span class="sr-only">becomes</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
               <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/>
             </svg>
           </div>
@@ -350,11 +354,11 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
             <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-            <span>Message us on WhatsApp</span>
+            <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
           </a>
           <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
             <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-            <span>Schedule a discovery call</span>
+            <span>Schedule a discovery call<span class="sr-only"> (opens in a new tab)</span></span>
           </a>
         </div>
       </div>
@@ -369,7 +373,7 @@
           <p class="note-card__sig">
             <span class="note-card__name">Andrei, your contact at Mina</span>
             <span class="note-card__sep" aria-hidden="true">&middot;</span>
-            <a class="note-card__wa" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">WhatsApp +1 438 881 3277</a>
+            <a class="note-card__wa" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">WhatsApp +1 438 881 3277<span class="sr-only"> (opens in a new tab)</span></a>
             <span class="note-card__sep" aria-hidden="true">&middot;</span>
             <a class="note-card__email" href="mailto:info@shipwithmina.com">info@shipwithmina.com</a>
           </p>
@@ -386,7 +390,7 @@
           <!-- PowerAds -->
           <article class="cohost-card">
             <div class="cohost-card__head">
-              <img class="cohost-card__mark" src="assets/img/powerads-zeus.svg" alt="PowerAds mark" width="22" height="22" loading="lazy" decoding="async" />
+              <img class="cohost-card__mark" src="assets/img/powerads-zeus.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
               <h3 class="cohost-card__name">PowerAds</h3>
             </div>
             <p class="cohost-card__sub">Your whole top-up goes to ads</p>
@@ -396,7 +400,7 @@
               <li>PowerAds says no account is ban-proof, so a restricted one is replaced free.</li>
             </ul>
             <div class="cohost-card__cta">
-              <a class="btn btn-cohost" href="https://powerads.group/" target="_blank" rel="noopener noreferrer">Get 0% fee ad accounts</a>
+              <a class="btn btn-cohost" href="https://powerads.group/" target="_blank" rel="noopener noreferrer">Get 0% fee ad accounts<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
           </article>
 
@@ -404,7 +408,7 @@
           <article class="cohost-card">
             <div class="cohost-card__head">
               <h3 class="cohost-card__name">Slash</h3>
-              <img class="cohost-card__slash" src="assets/img/slash-white.svg" alt="Slash" width="66" height="20" loading="lazy" decoding="async" />
+              <img class="cohost-card__slash" src="assets/img/slash-white.svg" alt="" width="66" height="20" loading="lazy" decoding="async" />
             </div>
             <p class="cohost-card__sub">Earn on the cash you haven't spent yet</p>
             <ul data-m-stagger class="poster-list poster-list--quiet">
@@ -413,7 +417,7 @@
               <li>Cashback is up to 2% on eligible purchases. More than 10,000 businesses use Slash.</li>
             </ul>
             <div class="cohost-card__cta">
-              <a class="btn btn-cohost" href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Get the Slash card</a>
+              <a class="btn btn-cohost" href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Get the Slash card<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
             <p class="slash-legal">Slash Financial is a financial technology company, not a bank or a lender. The Slash Platinum Card is issued by Column N.A., pursuant to a license from VISA U.S.A. Inc. Banking services provided by Column, N.A., Member FDIC.</p>
           </article>
@@ -432,11 +436,11 @@
           <div class="btn-row">
             <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-              <span>Message us on WhatsApp</span>
+              <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
             <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-              <span>Schedule a discovery call</span>
+              <span>Schedule a discovery call<span class="sr-only"> (opens in a new tab)</span></span>
             </a>
           </div>
           <p class="closing-box__last">We ship your orders now. You pay 30 days later.</p>
@@ -453,7 +457,7 @@
       <p class="footer-meta">
         <span>Ship Smart, Ship with Mina.</span>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
-        <a href="https://www.shipwithmina.com/" target="_blank" rel="noopener noreferrer">shipwithmina.com</a>
+        <a href="https://www.shipwithmina.com/" target="_blank" rel="noopener noreferrer">shipwithmina.com<span class="sr-only"> (opens in a new tab)</span></a>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
         <a href="mailto:info@shipwithmina.com">info@shipwithmina.com</a>
       </p>
@@ -464,11 +468,11 @@
   <nav class="mobile-sticky" id="mobile-sticky" aria-label="Quick actions">
     <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
       <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
-      <span>Message us on WhatsApp</span>
+      <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
     </a>
     <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
       <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
-      <span>Schedule a discovery call</span>
+      <span>Schedule a discovery call<span class="sr-only"> (opens in a new tab)</span></span>
     </a>
   </nav>
 
