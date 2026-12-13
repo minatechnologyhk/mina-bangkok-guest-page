@@ -388,11 +388,11 @@ a {
   font-weight: 700;
 }
 
-/* ---------- HERO (BANGKOK PARTY POSTER STAGE, PHONE-FIRST 390x844) ---------- */
+/* ---------- HERO (BANGKOK PARTY POSTER STAGE, PHONE-FIRST 390x664+) ---------- */
 .hero {
   position: relative;
   background: var(--bg-midnight);
-  padding: 10px 0 22px;
+  padding: 6px 0 18px;
   overflow: hidden;
 }
 
@@ -404,64 +404,63 @@ a {
 
 .hero-stage {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 6px;
+  align-items: end;
 }
 
 .hero-creature {
-  width: 168px;
-  max-width: 48vw;
-  margin: 0 auto 6px;
+  grid-column: 2;
+  grid-row: 1;
+  width: 92px;
+  max-width: 92px;
+  margin: 0;
+  align-self: center;
   pointer-events: none;
   user-select: none;
 }
 
-@media (max-width: 380px) {
-  .hero {
-    padding-top: 6px;
-  }
+.hero-eyebrow {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--t-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-soft);
+  margin: 0;
+  line-height: 1.28;
+}
 
-  .hero-creature {
-    width: 124px;
-    margin-bottom: 2px;
-  }
-
-  .hero-headline {
-    font-size: 2.1rem;
-  }
-
-  .host-cell {
-    padding: 6px 0;
-  }
-
-  .host-cell__logo {
-    margin-bottom: 3px;
-  }
+.hero-headline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: none;
+  font-size: clamp(2rem, 8.8vw, 4.5rem);
 }
 
 @media (min-width: 768px) {
+  .hero-stage {
+    display: block;
+  }
+
   .hero-creature {
     width: 420px;
     max-width: 520px;
     margin: 0 auto 10px;
   }
-}
 
-.hero-eyebrow {
-  font-size: var(--t-body);
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--text-soft);
-  margin: 0 0 6px;
-  line-height: 1.35;
-}
+  .hero-eyebrow {
+    font-size: var(--t-body);
+    margin: 0 0 6px;
+    line-height: 1.35;
+  }
 
-.hero-headline {
-  max-width: none;
-}
-
-@media (min-width: 768px) {
   .hero-headline {
     max-width: 22ch;
+    font-size: var(--d-1);
   }
 }
 
@@ -470,6 +469,7 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     column-gap: 32px;
+    row-gap: 0;
     align-items: end;
     padding-top: 24px;
   }
@@ -501,13 +501,13 @@ a {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
-  margin-top: 12px;
+  margin-top: 8px;
   border-top: var(--rule-a);
   border-bottom: var(--rule-b);
 }
 
 .host-cell {
-  padding: 10px 0;
+  padding: 7px 0;
   border-bottom: var(--rule-b);
 }
 
@@ -518,17 +518,17 @@ a {
 .host-cell__logo {
   display: flex;
   align-items: center;
-  height: 20px;
-  margin-bottom: 6px;
+  height: 17px;
+  margin-bottom: 3px;
 }
 
 .host-cell__logo img.logo-mina {
-  height: 20px;
+  height: 17px;
   width: auto;
 }
 
 .host-cell__logo img.logo-slash {
-  height: 20px;
+  height: 17px;
   width: auto;
 }
 
@@ -540,15 +540,15 @@ a {
 }
 
 .powerads-lockup img {
-  height: 20px;
-  width: 20px;
+  height: 17px;
+  width: 17px;
   flex-shrink: 0;
 }
 
 .powerads-wordmark {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   letter-spacing: 0.14em;
   color: var(--text);
   line-height: 1;
@@ -557,7 +557,7 @@ a {
 .host-cell p {
   margin: 0;
   font-size: var(--t-body);
-  line-height: 1.38;
+  line-height: 1.32;
   color: var(--text);
 }
 
@@ -575,7 +575,7 @@ a {
   .host-cell {
     padding: 16px 20px 16px 0;
     border-bottom: none;
-    border-right: 1px solid var(--purple-line);
+    border-right: var(--rule-b);
   }
 
   .host-cell:nth-child(2),
@@ -589,18 +589,32 @@ a {
   }
 
   .host-cell__logo {
-    height: 24px;
+    height: 22px;
     margin-bottom: 8px;
   }
 
+  .host-cell__logo img.logo-mina,
+  .host-cell__logo img.logo-slash {
+    height: 20px;
+  }
+
+  .powerads-lockup img {
+    height: 20px;
+    width: 20px;
+  }
+
+  .powerads-wordmark {
+    font-size: 0.8125rem;
+  }
+
   .host-cell p {
-    font-size: 1rem;
+    font-size: var(--t-body);
     line-height: 1.45;
   }
 }
 
 .hero-ctas {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
 .hero-meta {
@@ -1393,7 +1407,7 @@ a {
   border-radius: 0;
   font-size: var(--t-body);
   font-weight: 600;
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .five-node:last-child {
@@ -1581,11 +1595,10 @@ a {
 }
 
 .cohost-card__slash {
-  height: 20px;
+  height: 24px;
   width: auto;
   margin-left: 0;
-  order: -1;
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 .cohost-card__name {
