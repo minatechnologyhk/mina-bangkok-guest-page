@@ -2,37 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mina — Bangkok Ecom 1% Closing Party Guests</title>
-  <meta name="description" content="More cash for your ads, from the three hosts of the Bangkok party: Mina, PowerAds and Slash." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mina: for guests of the Bangkok Ecom 1% Closing Party</title>
+  <meta name="description" content="We ship your orders now. You pay 30 days later, with 0% interest when you pay on time. For guests of the Bangkok Ecom 1% Closing Party." />
+  <meta name="theme-color" content="#141228" />
+
+  <!-- Open Graph / WhatsApp & Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="More cash for your ads, from the three hosts of the Bangkok party." />
+  <meta property="og:description" content="Mina: We ship your orders now. You pay 30 days later, with 0% interest when you pay on time. Plus guest offers from PowerAds and Slash." />
+  <meta property="og:image" content="assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="More cash for your ads, from the three hosts of the Bangkok party: Mina, PowerAds and Slash." />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="More cash for your ads, from the three hosts of the Bangkok party." />
+  <meta name="twitter:description" content="We ship your orders now. You pay 30 days later, with 0% interest when you pay on time. For guests of the Bangkok Ecom 1% Closing Party." />
+  <meta name="twitter:image" content="assets/img/og.jpg" />
+
   <link rel="icon" href="assets/img/mina-logo-white.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="motion.css" />
+  <script>(function(h,w){h.classList.add('js');(w.mDays=function(){var t=new Date(),n=Math.round((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n<0)h.classList.add('m-expired');else h.style.setProperty('--m-days','"\\0000a0\\0000b7\\0000a0'+(n?n+(n>1?' days':' day')+' left':'Last day')+'"')})();setTimeout(function(){w.mOK||h.classList.add('m-off')},3000)})(document.documentElement,window)</script>
 </head>
 <body>
+
+  <!-- Inline SVG sprite for crisp, zero-network official WhatsApp glyph & Lucide calendar icon -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 2v4M16 2v4M3 10h18"/>
+      <rect fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" x="3" y="4" rx="2"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== SLIM TOP BONUS STRIP ==================== -->
+  <div class="bonus-strip" id="bonus-strip" data-m-strip role="region" aria-label="Guest bonus deadline">
+    <div class="wrap bonus-strip__inner">
+      <span class="bonus-strip__label">Guest bonus ends December 31</span>
+      <span class="bonus-strip__days" data-m-days></span>
+    </div>
+  </div>
 
   <!-- ==================== HERO (BANGKOK PARTY POSTER STAGE) ==================== -->
   <header class="hero">
     <div class="wrap">
-
-      <!-- Official 3-Host Top Lockup (Mina, PowerAds, Slash — equal visual weight) -->
-      <div class="host-topbar" aria-label="Event hosts">
-        <div class="host-topbar__item">
-          <img class="host-topbar__mina" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" />
-        </div>
-        <span class="host-topbar__divider" aria-hidden="true"></span>
-        <div class="host-topbar__item">
-          <span class="powerads-lockup">
-            <img src="assets/img/powerads-zeus.svg" alt="PowerAds mark" />
-            <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
-          </span>
-        </div>
-        <span class="host-topbar__divider" aria-hidden="true"></span>
-        <div class="host-topbar__item">
-          <img class="host-topbar__slash" src="assets/img/slash-white.svg" alt="Slash" />
-        </div>
-      </div>
 
       <div class="hero-stage">
         <!-- Himmapan creature line art from the Bangkok party poster -->
@@ -40,7 +60,7 @@
           class="hero-creature"
           src="assets/img/himmapan-hero-900.webp"
           srcset="assets/img/himmapan-hero-900.webp 900w, assets/img/himmapan-hero.webp 1440w"
-          sizes="(max-width: 700px) 100vw, 720px"
+          sizes="(max-width: 700px) 220px, 520px"
           width="1440" height="740" fetchpriority="high" decoding="async"
           alt="Himmapan creature artwork from the Bangkok Ecom 1% Closing Party"
         />
@@ -49,11 +69,11 @@
         <h1 class="display-xl hero-headline">More cash for your ads, from the three hosts of the Bangkok party.</h1>
       </div>
 
-      <!-- Three Host Lines (Equal Visual Weight: Mina, PowerAds, Slash) -->
-      <div class="hosts-grid">
+      <!-- Three Host Lines (Equal Visual Weight, Single Official Logo Each: Mina, PowerAds, Slash) -->
+      <div class="hosts-grid" aria-label="Event hosts">
         <div class="host-cell">
           <div class="host-cell__logo">
-            <img class="logo-mina" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" />
+            <img class="logo-mina" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="88" height="22" />
           </div>
           <p><strong>Mina:</strong> We ship your orders now. You pay 30 days later, with 0% interest when you pay on time.</p>
         </div>
@@ -61,7 +81,7 @@
         <div class="host-cell">
           <div class="host-cell__logo">
             <span class="powerads-lockup">
-              <img src="assets/img/powerads-zeus.svg" alt="PowerAds" />
+              <img src="assets/img/powerads-zeus.svg" alt="PowerAds" width="20" height="20" />
               <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
             </span>
           </div>
@@ -70,24 +90,31 @@
 
         <div class="host-cell">
           <div class="host-cell__logo">
-            <img class="logo-slash" src="assets/img/slash-white.svg" alt="Slash" />
+            <img class="logo-slash" src="assets/img/slash-white.svg" alt="Slash" width="68" height="20" />
           </div>
           <p><strong>Slash:</strong> Up to 2% cashback when you pay for ads, inventory and shipping by card.</p>
         </div>
       </div>
 
-      <!-- Main Pair of Mina Buttons -->
-      <div class="btn-row">
-        <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
-        <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
+      <!-- Main Pair of Mina Buttons (Visible on First Screen) -->
+      <div class="btn-row hero-ctas" id="hero-ctas" data-m-hero-cta>
+        <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+          <span>Message us on WhatsApp</span>
+        </a>
+        <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+          <span>Schedule a discovery call</span>
+        </a>
       </div>
 
-      <p class="hero-subcta">30 minutes with Mina. Within 48 hours you have our costs in writing, next to yours.</p>
-
-      <div class="cohost-links">
-        <a href="https://powerads.group/" target="_blank" rel="noopener noreferrer">PowerAds</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Slash</a>
+      <div class="hero-meta">
+        <p class="hero-subcta">30 minutes with Mina. Within 48 hours you have our costs in writing, next to yours.</p>
+        <div class="cohost-links">
+          <a href="https://powerads.group/" target="_blank" rel="noopener noreferrer">PowerAds</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Slash</a>
+        </div>
       </div>
 
     </div>
@@ -95,7 +122,12 @@
 
   <main>
 
-    <!-- ==================== PHOTO STRIP (EMPTY SLOTS FOR EVENT PHOTOS) ==================== -->
+    <!-- ==================== PHOTO STRIP (COMPACT EMPTY SLOTS FOR EVENT PHOTOS) ==================== -->
+    <!--
+      HOW TO ADD EVENT PHOTOS LATER:
+      Replace each `<div class="photo-slot">Photo from the night</div>` with:
+      `<figure class="photo-slot photo-slot--filled"><img src="assets/img/party-1.webp" alt="Guests at Akara Hanuman" loading="lazy" decoding="async" /></figure>`
+    -->
     <section class="photo-section" aria-label="Event photos">
       <div class="wrap">
         <div class="photo-grid">
@@ -108,50 +140,118 @@
       </div>
     </section>
 
-    <!-- ==================== CASH STUCK IN STOCK / CREDIT LINE ==================== -->
-    <section class="section section--ink section--yellow-top">
+    <!-- ==================== CASH STUCK IN STOCK / 30-DAY 0% CREDIT LINE ==================== -->
+    <section class="section section--ink section--yellow-top" id="credit-terms">
       <div class="wrap">
-        <h2 class="display-lg">Your ads are working. Your cash is stuck in stock.</h2>
+        <h2 data-m class="display-lg">Your ads are working. Your cash is stuck in stock.</h2>
         <p class="lead">You paid for that stock before a single unit sold. That money could be running ads.</p>
-        <p class="lead">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
+        <p class="lead lead--bright">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
 
-        <div class="terms-grid">
-          <div class="term-card">
-            <p><strong>Fulfillment:</strong> due 30 days after each order ships</p>
+        <!-- 30-Day Cash Timeline Visual (Allowed Labels Only) -->
+        <div class="cash-timeline" data-m-scene="timeline" aria-label="30-day payment timeline">
+          <div class="cash-timeline__top">
+            <span class="cash-timeline__days">30 DAYS</span>
+            <span class="cash-timeline__sep" aria-hidden="true">&middot;</span>
+            <span class="cash-timeline__rate">0%</span>
           </div>
-          <div class="term-card">
-            <p><strong>Shipping your stock:</strong> due 30 days after your goods ship</p>
-          </div>
-          <div class="term-card">
-            <p><strong>Production:</strong> 70% due 30 days after production ends. First orders start with a 30% deposit. Once you have a payment history, there's no deposit.</p>
+          <div class="cash-timeline__bar">
+            <div class="cash-timeline__node cash-timeline__node--start">
+              <span class="cash-timeline__day">Today</span>
+              <span class="cash-timeline__action">We ship</span>
+            </div>
+            <div class="cash-timeline__track" aria-hidden="true">
+              <span class="pay-timeline__line"></span>
+            </div>
+            <div class="cash-timeline__node cash-timeline__node--end">
+              <span class="cash-timeline__day">Day 30</span>
+              <span class="cash-timeline__action">You pay</span>
+            </div>
           </div>
         </div>
 
-        <p class="body-p">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
+        <!-- Three Payment Rows (Fulfillment First & Largest) -->
+        <div class="terms-stack" data-m-stagger>
+          <div class="term-row term-row--featured">
+            <div class="term-row__figure">
+              <span class="term-row__big">30 DAYS</span>
+            </div>
+            <p class="term-row__copy"><strong>Fulfillment:</strong> due 30 days after each order ships</p>
+          </div>
+          <div class="terms-pair">
+            <div class="term-row">
+              <div class="term-row__figure">
+                <span class="term-row__num">30 DAYS</span>
+              </div>
+              <p class="term-row__copy"><strong>Shipping your stock:</strong> due 30 days after your goods ship</p>
+            </div>
+            <div class="term-row">
+              <div class="term-row__figure">
+                <span class="term-row__num">70% / 30 DAYS</span>
+              </div>
+              <p class="term-row__copy"><strong>Production:</strong> 70% due 30 days after production ends. First orders start with a 30% deposit. Once you have a payment history, there's no deposit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lender 1% to 6% vs Mina 0% Side-by-Side Comparison -->
+        <div class="rate-compare">
+          <div class="rate-compare__pair" data-m-scene="rate">
+            <div class="rate-compare__box rate-compare__box--lender">
+              <span class="rate-compare__val">1% to 6%</span>
+            </div>
+            <div class="rate-compare__box rate-compare__box--mina">
+              <span class="rate-compare__val rate-compare__val--mina">0%</span>
+            </div>
+          </div>
+          <p class="rate-compare__text">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
+        </div>
+
         <p class="body-p">You can keep your factory. Fulfillment goes on the credit line even if we don't make your product.</p>
 
+        <!-- Big Proof Figure: $300M -->
         <div class="stat-banner">
-          <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" />
-          <p class="stat-banner__figure">Over $300M issued in lines of credit for our clients</p>
+          <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <p class="stat-banner__figure">
+            <span class="stat-banner__prefix">Over</span>
+            <span class="stat-banner__num" data-m-count>$300M</span>
+            <span class="stat-banner__rest">issued in lines of credit for our clients</span>
+          </p>
           <p class="stat-banner__note">Credit lines are set after a short review.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WHAT YOU GET AS A BANGKOK GUEST ==================== -->
-    <section class="section section--midnight">
+    <!-- ==================== WHAT YOU GET AS A BANGKOK GUEST (OFFER CARD) ==================== -->
+    <section class="section section--midnight" id="guest-offer">
       <div class="wrap">
-        <h2 class="display-lg">What you get as a Bangkok guest</h2>
+        <div class="offer-card">
+          <h2 class="display-lg offer-card__title">What you get as a Bangkok guest</h2>
 
-        <ul class="poster-list">
-          <li>A welcome bonus of up to $30,000 when you start with Mina, if you book by December 31. Terms apply.</li>
-          <li>A free product development consultation with our R&amp;D team</li>
-          <li>A written cost comparison within 48 hours of your call</li>
-        </ul>
+          <ul class="offer-list" data-m-stagger>
+            <li class="offer-list__item offer-list__item--hero">
+              <span class="offer-list__num">$30,000</span>
+              <span class="offer-list__text">A welcome bonus of up to <strong>$30,000</strong> when you start with Mina, if you book by <strong>December 31</strong>. Terms apply.</span>
+            </li>
+            <li class="offer-list__item">
+              <span class="offer-list__num">R&amp;D</span>
+              <span class="offer-list__text">A free product development consultation with our R&amp;D team</span>
+            </li>
+            <li class="offer-list__item">
+              <span class="offer-list__num">48H</span>
+              <span class="offer-list__text">A written cost comparison within 48 hours of your call</span>
+            </li>
+          </ul>
 
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
-          <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+              <span>Message us on WhatsApp</span>
+            </a>
+            <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+              <span>Schedule a discovery call</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -159,28 +259,36 @@
     <!-- ==================== STAY IN STOCK WHILE THE ADS SCALE ==================== -->
     <section class="section section--ink section--yellow-top">
       <div class="wrap">
-        <h2 class="display-lg">Stay in stock while the ads scale</h2>
+        <h2 data-m class="display-lg">Stay in stock while the ads scale</h2>
 
-        <ul class="poster-list poster-list--two-col">
+        <ul data-m-stagger class="poster-list poster-list--two-col">
           <li>We charter our own space on planes from China to the U.S.</li>
           <li>Stock in our China warehouse ships order by order with duties paid, so your customer pays nothing at the door.</li>
           <li>Your best sellers go in bulk to Mina-run warehouses in California and Delaware.</li>
           <li>Shipping costs 10% to 20% less than forwarders.</li>
         </ul>
 
-        <div class="proof-block">
-          <p>A TikTok Shop beauty brand grew 10x in 90 days after its serum went viral. A supplement brand cut 22% off the cost to make and deliver each unit.</p>
+        <!-- Proof Figures: 10x in 90 days & 22% -->
+        <div class="proof-grid" data-m-stagger>
+          <div class="proof-card">
+            <p class="proof-card__figure"><span class="proof-card__num" data-m-count>10x</span> <span class="proof-card__sub">in 90 days</span></p>
+            <p class="proof-card__text">A TikTok Shop beauty brand grew 10x in 90 days after its serum went viral.</p>
+          </div>
+          <div class="proof-card">
+            <p class="proof-card__figure"><span class="proof-card__num" data-m-count>22%</span></p>
+            <p class="proof-card__text">A supplement brand cut 22% off the cost to make and deliver each unit.</p>
+          </div>
         </div>
 
         <div class="clients-wrap">
           <p class="clients-label">We ship for Anker, Aukey, Temu, Shein, Pop Mart and Miniso</p>
-          <div class="clients-grid">
-            <div class="client-tile"><img src="assets/img/client-anker.png" alt="Anker" /></div>
-            <div class="client-tile"><img src="assets/img/client-aukey.png" alt="Aukey" /></div>
-            <div class="client-tile"><img src="assets/img/client-temu.png" alt="Temu" /></div>
-            <div class="client-tile"><img class="invert-white" src="assets/img/client-shein.svg" alt="Shein" /></div>
-            <div class="client-tile"><img class="mono-badge" src="assets/img/client-popmart.svg" alt="Pop Mart" /></div>
-            <div class="client-tile"><img class="invert-white logo-miniso" src="assets/img/client-miniso.webp" alt="Miniso" /></div>
+          <div class="clients-grid" data-m-stagger>
+            <div class="client-tile"><img src="assets/img/client-anker.png" alt="Anker" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img src="assets/img/client-aukey.png" alt="Aukey" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img src="assets/img/client-temu.png" alt="Temu" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="invert-white" src="assets/img/client-shein.svg" alt="Shein" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="mono-badge" src="assets/img/client-popmart.svg" alt="Pop Mart" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="invert-white logo-miniso" src="assets/img/client-miniso.webp" alt="Miniso" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </div>
@@ -189,19 +297,40 @@
     <!-- ==================== PRODUCT DEVELOPMENT ==================== -->
     <section class="section section--midnight">
       <div class="wrap">
-        <h2 class="display-lg">A product nobody can order from a catalog</h2>
+        <h2 data-m class="display-lg">A product nobody can order from a catalog</h2>
         <p class="lead">If your best seller comes from a catalog, anyone can list the same thing next to yours. Our chemists, electrical engineers and food scientists build your own formula or design. Our specialists developed products at Dove, P&amp;G and Mondelez.</p>
 
-        <div class="proof-block">
-          <p>One cleaning brand's return rate went from 9% to under 2%, 60 days after we reformulated its product.</p>
+        <!-- Proof Figure: 9% to under 2% -->
+        <div class="proof-card proof-card--wide">
+          <p class="proof-card__figure"><span class="proof-card__num">9%</span> <span class="proof-card__sub">to</span> <span class="proof-card__num" data-m-count="9">under 2%</span></p>
+          <p class="proof-card__text">One cleaning brand's return rate went from 9% to under 2%, 60 days after we reformulated its product.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ONE TEAM INSTEAD OF FIVE ==================== -->
-    <section class="section section--ink">
+    <!-- ==================== ONE TEAM INSTEAD OF FIVE (5 -> 1 CONVERGENCE) ==================== -->
+    <section class="section section--ink" id="five-to-one">
       <div class="wrap">
-        <h2 class="display-lg">One team to deal with instead of five</h2>
+        <h2 data-m class="display-lg">One team to deal with instead of five</h2>
+
+        <div class="five-to-one" data-m-scene="five" aria-label="Five vendors replaced by Mina">
+          <ul class="five-to-one__list">
+            <li class="five-node" data-m-role>Sourcing agent</li>
+            <li class="five-node" data-m-role>Factory</li>
+            <li class="five-node" data-m-role>Freight forwarder</li>
+            <li class="five-node" data-m-role>Warehouse</li>
+            <li class="five-node" data-m-role>Lender</li>
+          </ul>
+          <div class="five-to-one__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </div>
+          <div class="five-to-one__target">
+            <img src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="108" height="28" loading="lazy" decoding="async" />
+          </div>
+        </div>
+
         <p class="lead">Sourcing agent, factory, freight forwarder, warehouse and lender. Mina handles all five for you. You get your own Slack channel with our team and a real-time dashboard for stock, orders and tracking.</p>
       </div>
     </section>
@@ -209,17 +338,23 @@
     <!-- ==================== WHY BOOK THIS MONTH ==================== -->
     <section class="section section--midnight section--yellow-top">
       <div class="wrap">
-        <h2 class="display-lg">Why book this month</h2>
+        <h2 data-m class="display-lg">Why book this month</h2>
 
-        <ul class="poster-list">
+        <ul data-m-stagger class="poster-list">
           <li>Chinese New Year starts February 5 and factories slow down weeks before. If you want stock made before the break, book this month.</li>
           <li>Your credit line needs a short review before your first order, so it's worth starting now.</li>
           <li>There are no setup fees, no minimum contract and no monthly minimums. Keep your current factory and warehouse while you compare. If our costs aren't better, you've lost half an hour.</li>
         </ul>
 
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
-          <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
+          <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+            <span>Message us on WhatsApp</span>
+          </a>
+          <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+            <span>Schedule a discovery call</span>
+          </a>
         </div>
       </div>
     </section>
@@ -230,33 +365,36 @@
         <div class="note-card">
           <h2 class="display-md">A note from Andrei</h2>
           <p class="note-card__body">Good to meet you on Thursday. If we talked about your product, your shipping costs or cash for stock, send me what you sell on WhatsApp and I'll pick it up from there.</p>
-          <p class="note-card__sig">Andrei, your contact at Mina &middot; WhatsApp <a href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">+1 438 881 3277</a> &middot; <a href="mailto:info@shipwithmina.com">info@shipwithmina.com</a></p>
+          <p class="note-card__sig">
+            <span class="note-card__name">Andrei, your contact at Mina</span>
+            <span class="note-card__sep" aria-hidden="true">&middot;</span>
+            <a class="note-card__wa" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">WhatsApp +1 438 881 3277</a>
+            <span class="note-card__sep" aria-hidden="true">&middot;</span>
+            <a class="note-card__email" href="mailto:info@shipwithmina.com">info@shipwithmina.com</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FROM OUR CO-HOSTS ==================== -->
+    <!-- ==================== FROM OUR CO-HOSTS (COMPLETE, VISUALLY QUIETER) ==================== -->
     <section class="section section--midnight section--yellow-top">
       <div class="wrap">
-        <h2 class="display-lg">From our co-hosts</h2>
+        <h2 class="display-lg display-lg--quiet">From our co-hosts</h2>
 
         <div class="cohosts-grid">
           <!-- PowerAds -->
           <article class="cohost-card">
             <div class="cohost-card__head">
+              <img class="cohost-card__mark" src="assets/img/powerads-zeus.svg" alt="PowerAds mark" width="22" height="22" loading="lazy" decoding="async" />
               <h3 class="cohost-card__name">PowerAds</h3>
-              <span class="powerads-lockup">
-                <img src="assets/img/powerads-zeus.svg" alt="PowerAds mark" />
-                <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
-              </span>
             </div>
             <p class="cohost-card__sub">Your whole top-up goes to ads</p>
-            <ul class="poster-list">
+            <ul data-m-stagger class="poster-list poster-list--quiet">
               <li>You send only your BM ID. Accounts come from Meta-partnered Business Managers and arrive warmed up with spend history.</li>
               <li>Real people answer on Telegram and WhatsApp, 24/7.</li>
               <li>PowerAds says no account is ban-proof, so a restricted one is replaced free.</li>
             </ul>
-            <div>
+            <div class="cohost-card__cta">
               <a class="btn btn-cohost" href="https://powerads.group/" target="_blank" rel="noopener noreferrer">Get 0% fee ad accounts</a>
             </div>
           </article>
@@ -265,15 +403,15 @@
           <article class="cohost-card">
             <div class="cohost-card__head">
               <h3 class="cohost-card__name">Slash</h3>
-              <img style="height:22px;width:auto;" src="assets/img/slash-white.svg" alt="Slash" />
+              <img class="cohost-card__slash" src="assets/img/slash-white.svg" alt="Slash" width="66" height="20" loading="lazy" decoding="async" />
             </div>
             <p class="cohost-card__sub">Earn on the cash you haven't spent yet</p>
-            <ul class="poster-list">
+            <ul data-m-stagger class="poster-list poster-list--quiet">
               <li>Money waiting for the next ad bill or stock order can earn up to 4.13% yield.</li>
               <li>Give each ad account and supplier its own virtual card. There's no limit on cards.</li>
               <li>Cashback is up to 2% on eligible purchases. More than 10,000 businesses use Slash.</li>
             </ul>
-            <div>
+            <div class="cohost-card__cta">
               <a class="btn btn-cohost" href="https://www.slash.com/" target="_blank" rel="noopener noreferrer">Get the Slash card</a>
             </div>
             <p class="slash-legal">Slash Financial is a financial technology company, not a bank or a lender. The Slash Platinum Card is issued by Column N.A., pursuant to a license from VISA U.S.A. Inc. Banking services provided by Column, N.A., Member FDIC.</p>
@@ -283,16 +421,22 @@
     </section>
 
     <!-- ==================== CLOSING BOX ==================== -->
-    <section class="closing-section">
-      <img class="closing-clouds-left" src="assets/img/clouds-left.webp" alt="" aria-hidden="true" />
-      <img class="closing-clouds-right" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" />
+    <section class="closing-section" id="closing-box">
+      <img class="closing-clouds-left" src="assets/img/clouds-left.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="closing-clouds-right" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div class="wrap">
         <div class="closing-box">
           <h2 class="display-xl">Get your costs in writing first.</h2>
           <p class="closing-box__sub">30 minutes on a call. 48 hours later you have our numbers next to yours.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
-            <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
+            <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+              <span>Message us on WhatsApp</span>
+            </a>
+            <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+              <span>Schedule a discovery call</span>
+            </a>
           </div>
           <p class="closing-box__last">We ship your orders now. You pay 30 days later.</p>
         </div>
@@ -304,7 +448,7 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <img class="footer-logo" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" />
+      <img class="footer-logo" src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="96" height="24" loading="lazy" decoding="async" />
       <p class="footer-meta">
         <span>Ship Smart, Ship with Mina.</span>
         <span aria-hidden="true">&middot;</span>
@@ -316,10 +460,17 @@
   </footer>
 
   <!-- ==================== SLIM STICKY PHONE BAR ==================== -->
-  <nav class="mobile-sticky" aria-label="Quick actions">
-    <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
-    <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
+  <nav class="mobile-sticky" id="mobile-sticky" aria-label="Quick actions">
+    <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
+      <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+      <span>Message us on WhatsApp</span>
+    </a>
+    <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">
+      <svg class="btn-icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+      <span>Schedule a discovery call</span>
+    </a>
   </nav>
 
+  <script src="motion.js" defer></script>
 </body>
 </html>
