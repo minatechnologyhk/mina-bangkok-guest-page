@@ -23,6 +23,9 @@
     if (el.__mIn) return;
     el.__mIn = 1;
     el.classList.add('is-in');
+    if (!reduce && el.getAttribute('data-m-scene') === 'five') {
+      setTimeout(function () { el.classList.add('is-one'); }, 340);
+    }
     if (el.hasAttribute('data-m-count')) countUp(el);
     var i = pending.indexOf(el);
     if (i > -1) pending.splice(i, 1);

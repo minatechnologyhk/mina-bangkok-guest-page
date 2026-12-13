@@ -7,8 +7,7 @@
    ===================================================================== */
 
 :root {
-  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* quint out: entrances, UI */
-  --m-expo: cubic-bezier(0.16, 1, 0.3, 1);    /* expo out: longer reveals */
+  --m-expo: cubic-bezier(0.16, 1, 0.3, 1);    /* expo out: the one curve for every landing */
   --m-stagger: 70ms;
 }
 
@@ -39,7 +38,7 @@ a:focus-visible {
 }
 .js:not(.m-off) .mobile-sticky {
   transform: translate3d(0, calc(100% + 2px), 0);
-  transition: transform 280ms var(--m-ease);
+  transition: transform 280ms var(--m-expo);
 }
 .js:not(.m-off) .mobile-sticky.is-shown {
   transform: none;
@@ -53,41 +52,25 @@ a:focus-visible {
      partial opacity and rises 14px; buttons do not move at all. */
   .js .host-topbar,
   .js [data-m-hero="from"] {
-    animation: m-fade 380ms var(--m-ease) both;
+    animation: m-fade 380ms var(--m-expo) both;
   }
   .js .hero-eyebrow,
   .js [data-m-hero="eyebrow"] {
-    animation: m-rise-sm 420ms var(--m-ease) 60ms both;
+    animation: m-rise-sm 420ms var(--m-expo) 60ms both;
   }
   .js .hero-headline {
     animation: m-headline 620ms var(--m-expo) 40ms both;
   }
   .js .hero-creature {
-    animation: m-creature-in 760ms var(--m-ease) 80ms both;
+    animation: m-creature-in 760ms var(--m-expo) 80ms both;
   }
   .js .hero .host-cell,
   .js [data-m-hero="line"] {
-    animation: m-rise-sm 440ms var(--m-ease) both;
-    animation-delay: calc(220ms + var(--m-i, 0) * 80ms);
+    animation: m-rise-sm 440ms var(--m-expo) both;
+    animation-delay: calc(220ms + var(--m-i, 0) * var(--m-stagger));
   }
   .js .hero .host-cell:nth-child(2) { --m-i: 1; }
   .js .hero .host-cell:nth-child(3) { --m-i: 2; }
-
-  /* One-time sheen across the first WhatsApp button as the entrance lands.
-     It never hides the button; the button is tappable from frame one. */
-  .js [data-m-hero-cta] .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
-  .js [data-m-hero-cta] .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: -2px auto -2px 0;
-    width: 40%;
-    background: rgba(255, 255, 255, 0.55);
-    transform: translate3d(-120%, 0, 0) skewX(-18deg);
-    opacity: 0;
-    pointer-events: none;
-    z-index: -1;
-    animation: m-sheen 480ms var(--m-ease) 380ms 1 both;
-  }
 
   /* Creature: one slow, shallow breath after the entrance, under 5s, then still. */
   .js .hero-creature.m-float {
@@ -100,8 +83,8 @@ a:focus-visible {
   .js:not(.m-off) [data-m],
   .js:not(.m-off) [data-m-stagger] > * {
     transition:
-      opacity 460ms var(--m-ease),
-      transform 560ms var(--m-ease);
+      opacity 460ms var(--m-expo),
+      transform 560ms var(--m-expo);
     transition-delay: calc(var(--m-i, 0) * var(--m-stagger));
   }
   .js:not(.m-off) [data-m]:not(.is-in),
@@ -127,11 +110,6 @@ a:focus-visible {
 @keyframes m-rise-sm { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
 @keyframes m-headline { from { opacity: 0.3; transform: translate3d(0, 14px, 0); } }
 @keyframes m-creature-in { from { opacity: 0; transform: scale(1.04); } }
-@keyframes m-sheen {
-  0%   { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-18deg); }
-  20%  { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(320%, 0, 0) skewX(-18deg); }
-}
 @keyframes m-float {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(0, -5px, 0); }
@@ -154,37 +132,44 @@ a:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
 
   /* (a) Payment timeline: "30 DAYS", "0%", Today and Day 30 are always
-         visible. The line draws Today -> Day 30 in 420ms; "0%" settles
-         from a slightly larger size as the line arrives (never hidden). */
+         visible. The line draws Today -> Day 30 in 420ms; "0%" settles flat
+         from scale 1.12 on expo-out as the line arrives (never hidden). */
   .js:not(.m-off) [data-m-scene="timeline"] .pay-timeline__line {
     transform-origin: 0 50%;
-    transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 420ms var(--m-expo);
   }
   .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .pay-timeline__line { transform: scaleX(0); }
   .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__rate {
-    transition: transform 300ms var(--m-ease) 150ms;
+    transition: transform 420ms var(--m-expo) 120ms;
   }
-  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__rate { transform: scale(1.08); }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__rate { transform: scale(1.12); }
 
-  /* (b) Five become one: chips gather (offset clamped to 16px sideways,
-         mostly vertical), then the arrow and the Mina mark settle.
-         Chips 0-160ms, arrow 200ms, Mina 280ms. */
+  /* (b) Five become one: the five gather (offset clamped to 16px sideways,
+         mostly vertical, 70ms stagger), then the arrow and the Mina mark
+         settle (280ms, 320ms). */
   .js:not(.m-off) [data-m-scene="five"] [data-m-role] {
-    transition: opacity 260ms var(--m-ease), transform 420ms var(--m-expo);
-    transition-delay: calc(var(--m-i, 0) * 40ms);
+    transition: opacity 260ms var(--m-expo), transform 420ms var(--m-expo);
+    transition-delay: calc(var(--m-i, 0) * var(--m-stagger));
   }
   .js:not(.m-off) [data-m-scene="five"]:not(.is-in) [data-m-role] {
     opacity: 0;
     transform: translate3d(var(--m-dx, 0), var(--m-dy, 0), 0);
   }
   .js:not(.m-off) [data-m-scene="five"] .five-to-one__arrow {
-    transition: opacity 220ms var(--m-ease) 200ms, transform 300ms var(--m-ease) 200ms;
+    transition: opacity 220ms var(--m-expo) 280ms, transform 420ms var(--m-expo) 280ms;
   }
   .js:not(.m-off) [data-m-scene="five"] .five-to-one__target {
-    transition: opacity 240ms var(--m-ease) 280ms, transform 380ms var(--m-ease) 280ms;
+    transition: opacity 260ms var(--m-expo) 320ms, transform 420ms var(--m-expo) 320ms;
   }
   .js:not(.m-off) [data-m-scene="five"]:not(.is-in) .five-to-one__arrow { opacity: 0; transform: translate3d(0, -6px, 0); }
   .js:not(.m-off) [data-m-scene="five"]:not(.is-in) .five-to-one__target { opacity: 0; transform: scale(0.96); }
+  /* As the Mina mark lands, the five step back (opacity .62 keeps
+     #D6D2EE on Deep Ink at 5.2:1, AA for body text). */
+  .js:not(.m-off) [data-m-scene="five"].is-one [data-m-role] {
+    opacity: 0.62;
+    transition: opacity 300ms var(--m-expo), transform 420ms var(--m-expo);
+    transition-delay: 0ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
