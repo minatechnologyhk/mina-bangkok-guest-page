@@ -46,6 +46,15 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 103.5%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg-midnight: #141228;
   --bg-ink: #1E1B33;
@@ -59,7 +68,7 @@
   --text-muted: #B2ACD4;
   --ink: #141228;
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", "DM Sans Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
   --max-w: 1060px;
 }
 
@@ -411,7 +420,7 @@ a {
 
 .host-cell p {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
   line-height: 1.38;
   color: var(--text);
 }
@@ -477,7 +486,7 @@ a {
 
 .hero-subcta {
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--text-soft);
 }
@@ -950,27 +959,28 @@ a {
 
 .offer-list__item {
   display: grid;
-  grid-template-columns: 88px 1fr;
+  grid-template-columns: 1fr;
   align-items: baseline;
-  gap: 12px;
+  gap: 5px;
   padding: 13px 0;
   border-bottom: 1px solid var(--purple-line);
 }
 
 .offer-list__item--hero {
-  padding: 16px 0;
+  padding: 15px 0;
 }
 
 .offer-list__num {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   line-height: 1;
   color: var(--yellow);
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .offer-list__item--hero .offer-list__num {
-  font-size: 1.95rem;
+  font-size: 2.1rem;
 }
 
 .offer-list__text {
@@ -986,8 +996,8 @@ a {
 
 @media (min-width: 680px) {
   .offer-list__item {
-    grid-template-columns: 124px 1fr;
-    gap: 18px;
+    grid-template-columns: 164px 1fr;
+    gap: 20px;
   }
 
   .offer-list__item--hero .offer-list__num {
@@ -1117,26 +1127,28 @@ a {
 
 .clients-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
 @media (min-width: 768px) {
   .clients-grid {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 10px;
   }
 }
 
 .client-tile {
+  min-width: 0;
   background: var(--bg-midnight);
   border: 1px solid var(--purple-line);
   border-radius: 4px;
   height: 54px;
-  padding: 8px 10px;
+  padding: 8px 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
@@ -1148,7 +1160,7 @@ a {
 
 .client-tile img {
   max-height: 22px;
-  max-width: 96px;
+  max-width: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1480,19 +1492,20 @@ a {
 .site-footer {
   background: var(--bg-midnight);
   border-top: 1px solid var(--purple-line);
-  padding: 22px 0 28px;
+  padding: 20px 0 12px;
 }
 
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .footer-logo {
   height: 22px;
   width: auto;
   align-self: flex-start;
+  margin-bottom: 2px;
 }
 
 .footer-meta {
@@ -1500,9 +1513,13 @@ a {
   font-size: 0.94rem;
   color: var(--text-muted);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.footer-sep {
+  display: none;
 }
 
 .footer-meta a {
@@ -1516,10 +1533,25 @@ a {
 }
 
 @media (min-width: 768px) {
+  .site-footer {
+    padding: 22px 0 24px;
+  }
+
   .footer-inner {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .footer-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+  }
+
+  .footer-sep {
+    display: inline;
   }
 }
 
