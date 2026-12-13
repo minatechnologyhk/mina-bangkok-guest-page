@@ -6,6 +6,8 @@
   <title>Mina — Bangkok Ecom 1% Closing Party Guests</title>
   <meta name="description" content="More cash for your ads, from the three hosts of the Bangkok party: Mina, PowerAds and Slash." />
   <link rel="icon" href="assets/img/mina-logo-white.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -36,7 +38,10 @@
         <!-- Himmapan creature line art from the Bangkok party poster -->
         <img
           class="hero-creature"
-          src="assets/img/himmapan-hero.png"
+          src="assets/img/himmapan-hero-900.webp"
+          srcset="assets/img/himmapan-hero-900.webp 900w, assets/img/himmapan-hero.webp 1440w"
+          sizes="(max-width: 700px) 100vw, 720px"
+          width="1440" height="740" fetchpriority="high" decoding="async"
           alt="Himmapan creature artwork from the Bangkok Ecom 1% Closing Party"
         />
 
@@ -73,7 +78,7 @@
 
       <!-- Main Pair of Mina Buttons -->
       <div class="btn-row">
-        <a class="btn btn-primary" href="#whatsapp" data-todo="whatsapp">Message us on WhatsApp</a>
+        <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
         <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
       </div>
 
@@ -126,7 +131,7 @@
         <p class="body-p">You can keep your factory. Fulfillment goes on the credit line even if we don't make your product.</p>
 
         <div class="stat-banner">
-          <img class="stat-banner__clouds" src="assets/img/clouds-right.png" alt="" aria-hidden="true" />
+          <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" />
           <p class="stat-banner__figure">Over $300M issued in lines of credit for our clients</p>
           <p class="stat-banner__note">Credit lines are set after a short review.</p>
         </div>
@@ -145,7 +150,7 @@
         </ul>
 
         <div class="btn-row">
-          <a class="btn btn-primary" href="#whatsapp" data-todo="whatsapp">Message us on WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
           <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
         </div>
       </div>
@@ -175,7 +180,7 @@
             <div class="client-tile"><img src="assets/img/client-temu.png" alt="Temu" /></div>
             <div class="client-tile"><img class="invert-white" src="assets/img/client-shein.svg" alt="Shein" /></div>
             <div class="client-tile"><img class="mono-badge" src="assets/img/client-popmart.svg" alt="Pop Mart" /></div>
-            <div class="client-tile"><img class="invert-white logo-miniso" src="assets/img/client-miniso.png" alt="Miniso" /></div>
+            <div class="client-tile"><img class="invert-white logo-miniso" src="assets/img/client-miniso.webp" alt="Miniso" /></div>
           </div>
         </div>
       </div>
@@ -213,19 +218,19 @@
         </ul>
 
         <div class="btn-row">
-          <a class="btn btn-primary" href="#whatsapp" data-todo="whatsapp">Message us on WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
           <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
         </div>
       </div>
     </section>
 
-    <!-- ==================== A NOTE FROM [Name] ==================== -->
+    <!-- ==================== A NOTE FROM ANDREI ==================== -->
     <section class="section section--ink">
       <div class="wrap">
         <div class="note-card">
-          <h2 class="display-md">A note from [Name]</h2>
+          <h2 class="display-md">A note from Andrei</h2>
           <p class="note-card__body">Good to meet you on Thursday. If we talked about your product, your shipping costs or cash for stock, send me what you sell on WhatsApp and I'll pick it up from there.</p>
-          <p class="note-card__sig">[Name], [role] at Mina &middot; WhatsApp [number] &middot; [email]</p>
+          <p class="note-card__sig">Andrei, your contact at Mina &middot; WhatsApp <a href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">+1 438 881 3277</a> &middot; <a href="mailto:info@shipwithmina.com">info@shipwithmina.com</a></p>
         </div>
       </div>
     </section>
@@ -279,14 +284,14 @@
 
     <!-- ==================== CLOSING BOX ==================== -->
     <section class="closing-section">
-      <img class="closing-clouds-left" src="assets/img/clouds-left.png" alt="" aria-hidden="true" />
-      <img class="closing-clouds-right" src="assets/img/clouds-right.png" alt="" aria-hidden="true" />
+      <img class="closing-clouds-left" src="assets/img/clouds-left.webp" alt="" aria-hidden="true" />
+      <img class="closing-clouds-right" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" />
       <div class="wrap">
         <div class="closing-box">
           <h2 class="display-xl">Get your costs in writing first.</h2>
           <p class="closing-box__sub">30 minutes on a call. 48 hours later you have our numbers next to yours.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="#whatsapp" data-todo="whatsapp">Message us on WhatsApp</a>
+            <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
             <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
           </div>
           <p class="closing-box__last">We ship your orders now. You pay 30 days later.</p>
@@ -312,7 +317,7 @@
 
   <!-- ==================== SLIM STICKY PHONE BAR ==================== -->
   <nav class="mobile-sticky" aria-label="Quick actions">
-    <a class="btn btn-primary" href="#whatsapp" data-todo="whatsapp">Message us on WhatsApp</a>
+    <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20Here%27s%20what%20I%20sell%3A%20" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">Message us on WhatsApp</a>
     <a class="btn btn-secondary" href="https://cal.com/minatechnology/discovery-call" target="_blank" rel="noopener noreferrer">Schedule a discovery call</a>
   </nav>
 
