@@ -103,34 +103,47 @@
   if (creature && !reduce) setTimeout(function () { creature.classList.add('m-float'); }, 900);
 
   /* ---------- Phone sticky bar ----------
-     Shown only after the top button pair has scrolled above the viewport,
-     and hidden while any in-page button pair or the closing box is on screen. */
+     Visible whenever no in-page button pair (#hero-ctas, any .btn-row, the
+     closing box) is at least 60% on screen; hidden while one is. Decided
+     synchronously at start-up so a short viewport (390x664 in-app browsers)
+     gets the bar from the first frames with no slide-in. */
   var bar = d.querySelector('.mobile-sticky');
-  var heroCta = d.querySelector('[data-m-hero-cta]') || d.querySelector('.hero .btn-row');
-  if (bar && heroCta && hasIO) {
-    var zones = $$('.btn-row, .closing-box, [data-m-cta-zone]').filter(function (z) {
-      return !bar.contains(z) && z !== heroCta && !z.contains(heroCta) && !heroCta.contains(z);
+  if (bar && hasIO) {
+    var zones = $$('[data-m-hero-cta], .btn-row, .closing-box, [data-m-cta-zone]').filter(function (z) {
+      return !bar.contains(z);
     });
-    var heroPassed = false, inView = new Set(), shown = null;
-    var update = function () {
-      var show = heroPassed && inView.size === 0;
+    var shown = null;
+    /* A pair counts as on screen when 60% of it is visible and its WhatsApp
+       button is fully visible, so there is never a moment with no whole
+       WhatsApp button, and never two stacked. */
+    var onScreen = function (z) {
+      var vh = w.innerHeight, r = z.getBoundingClientRect();
+      var vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      if (vis < 0.6 * Math.min(r.height, vh) - 0.5) return false;
+      var b = z.querySelector('.btn-primary');
+      if (!b) return true;
+      var br = b.getBoundingClientRect();
+      return br.top >= -0.5 && br.bottom <= vh + 0.5;
+    };
+    var update = function (instant) {
+      var show = !zones.some(onScreen);
       if (show === shown) return;
       shown = show;
+      if (instant) bar.classList.add('m-instant');
       bar.classList.toggle('is-shown', show);
       if (show) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
       bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      if (instant) requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.remove('m-instant'); }); });
     };
-    new IntersectionObserver(function (es) {
-      var e = es[es.length - 1];
-      heroPassed = !e.isIntersecting && e.boundingClientRect.bottom <= 0;
-      update();
-    }).observe(heroCta);
-    var zio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
-      update();
+    update(true);
+    var th = []; for (var k = 0; k <= 20; k++) th.push(k / 20);
+    var zio = new IntersectionObserver(function () { update(false); }, { threshold: th });
+    zones.forEach(function (z) {
+      zio.observe(z);
+      var b = z.querySelector('.btn-primary');
+      if (b) zio.observe(b);
     });
-    zones.forEach(function (z) { zio.observe(z); });
-    update();
+    w.addEventListener('resize', function () { update(false); }, { passive: true });
   }
 
   /* ---------- Earned moments ---------- */

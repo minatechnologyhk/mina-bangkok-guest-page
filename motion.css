@@ -44,6 +44,7 @@ a:focus-visible {
   transform: none;
   transition-duration: 360ms;
 }
+.js .mobile-sticky.m-instant { transition: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
 
