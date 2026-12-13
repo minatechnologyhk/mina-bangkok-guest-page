@@ -145,7 +145,7 @@
     <!-- ==================== CASH STUCK IN STOCK / 30-DAY 0% CREDIT LINE ==================== -->
     <section class="section section--ink section--yellow-top" id="credit-terms">
       <div class="wrap">
-        <h2 data-m class="display-lg">Your ads are working. Your cash is stuck in stock.</h2>
+        <h2 data-m class="display-lg"><span class="line">Your ads are working.</span> <span class="line">Your cash is stuck in stock.</span></h2>
         <p class="lead">You paid for that stock before a single unit sold. That money could be running ads.</p>
         <p class="lead lead--bright">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
 
@@ -195,32 +195,37 @@
           </div>
         </div>
 
-        <!-- Lender 1% to 6% vs Mina 0% Side-by-Side Comparison -->
-        <div class="rate-compare">
-          <div class="rate-compare__pair" data-m-scene="rate">
-            <div class="rate-compare__box rate-compare__box--lender">
-              <span class="rate-compare__label">A lender</span>
-              <span class="rate-compare__val">1% to 6%</span>
+        <!-- Desktop 2-col band: Lender vs Mina rate pair + $300M credit proof -->
+        <div class="money-pair">
+          <div class="money-pair__rate">
+            <!-- Lender 1% to 6% vs Mina 0% Side-by-Side Comparison -->
+            <div class="rate-compare">
+              <div class="rate-compare__pair" data-m-scene="rate">
+                <div class="rate-compare__box rate-compare__box--lender">
+                  <span class="rate-compare__label">A lender</span>
+                  <span class="rate-compare__val">1% to 6%</span>
+                </div>
+                <div class="rate-compare__box rate-compare__box--mina">
+                  <span class="rate-compare__label rate-compare__label--mina">Mina credit line</span>
+                  <span class="rate-compare__val rate-compare__val--mina">0%</span>
+                </div>
+              </div>
+              <p class="rate-compare__text">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
             </div>
-            <div class="rate-compare__box rate-compare__box--mina">
-              <span class="rate-compare__label rate-compare__label--mina">Mina credit line</span>
-              <span class="rate-compare__val rate-compare__val--mina">0%</span>
-            </div>
+
+            <p class="body-p">You can keep your factory. Fulfillment goes on the credit line even if we don't make your product.</p>
           </div>
-          <p class="rate-compare__text">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
-        </div>
 
-        <p class="body-p">You can keep your factory. Fulfillment goes on the credit line even if we don't make your product.</p>
-
-        <!-- Big Proof Figure: $300M -->
-        <div class="stat-banner">
-          <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <p class="stat-banner__figure">
-            <span class="stat-banner__prefix">Over</span>
-            <span class="stat-banner__num" data-m-count>$300M</span>
-            <span class="stat-banner__rest">issued in lines of credit for our clients</span>
-          </p>
-          <p class="stat-banner__note">Credit lines are set after a short review.</p>
+          <!-- Big Proof Figure: $300M -->
+          <div class="stat-banner">
+            <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            <p class="stat-banner__figure">
+              <span class="stat-banner__prefix">Over</span>
+              <span class="stat-banner__num" data-m-count>$300M</span>
+              <span class="stat-banner__rest">issued in lines of credit for our clients</span>
+            </p>
+            <p class="stat-banner__note">Credit lines are set after a short review.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -287,9 +292,9 @@
         <div class="clients-wrap">
           <p class="clients-label">We ship for Anker, Aukey, Temu, Shein, Pop Mart and Miniso</p>
           <div class="clients-grid" data-m-stagger>
-            <div class="client-tile"><img src="assets/img/client-anker.png" alt="Anker" loading="lazy" decoding="async" /></div>
-            <div class="client-tile"><img src="assets/img/client-aukey.png" alt="Aukey" loading="lazy" decoding="async" /></div>
-            <div class="client-tile"><img src="assets/img/client-temu.png" alt="Temu" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="padded-white" src="assets/img/client-anker-white.png" alt="Anker" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="padded-white" src="assets/img/client-aukey-white.png" alt="Aukey" loading="lazy" decoding="async" /></div>
+            <div class="client-tile"><img class="padded-white" src="assets/img/client-temu-white.png" alt="Temu" loading="lazy" decoding="async" /></div>
             <div class="client-tile"><img class="invert-white" src="assets/img/client-shein.svg" alt="Shein" loading="lazy" decoding="async" /></div>
             <div class="client-tile"><img class="mono-badge" src="assets/img/client-popmart.svg" alt="Pop Mart" loading="lazy" decoding="async" /></div>
             <div class="client-tile"><img class="invert-white logo-miniso" src="assets/img/client-miniso.webp" alt="Miniso" loading="lazy" decoding="async" /></div>
