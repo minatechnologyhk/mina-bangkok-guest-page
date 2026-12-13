@@ -12,10 +12,6 @@
 
   if (!hasIO) { html.classList.add('m-off'); }
 
-  /* ---------- Earned-moment hooks (scene name -> on enter) ---------- */
-  var scenes = {};
-  function onScene(name, fn) { scenes[name] = fn; }
-
   /* ---------- Scroll reveals ---------- */
   var pending = $$('[data-m],[data-m-stagger],[data-m-scene],[data-m-count]');
   $$('[data-m-stagger]').forEach(function (g) {
@@ -27,30 +23,38 @@
     if (el.__mIn) return;
     el.__mIn = 1;
     el.classList.add('is-in');
-    var s = el.getAttribute('data-m-scene');
-    if (s && scenes[s]) scenes[s](el);
     if (el.hasAttribute('data-m-count')) countUp(el);
     var i = pending.indexOf(el);
     if (i > -1) pending.splice(i, 1);
   }
+  /* Count-ups start the moment their first pixel enters, so the final
+     value is not seen first and then reset. */
+  function isEarned(el) { return el.hasAttribute('data-m-count'); }
   function revealAll() { pending.slice().forEach(reveal); }
 
   if (!hasIO || reduce) {
     revealAll();
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting || e.boundingClientRect.bottom < 0) { reveal(e.target); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-    pending.forEach(function (el) { io.observe(el); });
+    var mk = function (margin) {
+      var o = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting || e.boundingClientRect.bottom < 0) { reveal(e.target); o.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px ' + margin + ' 0px', threshold: 0 });
+      return o;
+    };
+    var ioQuiet = mk('-8%'), ioEarned = mk('0%');
+    pending.forEach(function (el) {
+      (isEarned(el) ? ioEarned : ioQuiet).observe(el);
+    });
 
     /* Fast-scroll safety: anything already above the fold line gets revealed
        when scrolling settles, even if the observer skipped it. */
     var t, sweep = function () {
       var vh = w.innerHeight;
       pending.slice().forEach(function (el) {
-        if (el.getBoundingClientRect().top < vh) reveal(el);
+        var lim = isEarned(el) ? 1 : 0.92;
+        if (el.getBoundingClientRect().top < vh * lim) reveal(el);
       });
     };
     w.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sweep, 120); }, { passive: true });
@@ -59,48 +63,41 @@
     w.addEventListener('pagehide', revealAll);
   }
 
-  /* ---------- Count-up: text in HTML is the final value, always restored ---------- */
+  /* ---------- Count-up: text in HTML is the final value ----------
+     Short (450ms) so no in-between number can be read as a claim. The moving
+     digits are aria-hidden; screen readers get the final text from .m-sr. */
   function countUp(el) {
-    var finalText = el.textContent;
-    var m = finalText.match(/(\d+(?:\.\d+)?)/);
-    if (!m || reduce) return;
-    var to = parseFloat(m[1]);
-    var fromAttr = el.getAttribute('data-m-count');
-    var from = fromAttr === '' || fromAttr === null || isNaN(+fromAttr) ? 0 : +fromAttr;
-    var pre = finalText.slice(0, m.index), post = finalText.slice(m.index + m[1].length);
-    var dec = (m[1].split('.')[1] || '').length;
-    var dur = +el.getAttribute('data-m-dur') || 900;
-    var delay = +el.getAttribute('data-m-delay') || 0;
-    /* Lock the box to the final width so changing digits never move neighbours. */
-    var r = el.getBoundingClientRect();
-    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
-    el.style.minWidth = r.width + 'px';
-    el.style.fontVariantNumeric = 'tabular-nums';
-    el.setAttribute('aria-label', finalText.trim());
-    var start;
+    var num = el.__mNum;
+    if (!num) return;
+    var finalText = el.__mFinal, m = finalText.match(/(\d+(?:\.\d+)?)/);
+    var to = parseFloat(m[1]), pre = finalText.slice(0, m.index), post = finalText.slice(m.index + m[1].length);
+    var dur = +el.getAttribute('data-m-dur') || 450, start;
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
     function frame(now) {
       if (!start) start = now;
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 4);
-      var v = from + (to - from) * e;
-      el.textContent = p < 1 ? pre + v.toFixed(dec) + post : finalText;
+      var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      num.textContent = p < 1 ? pre + Math.round(to * e) + post : finalText;
       if (p < 1) requestAnimationFrame(frame);
-      else el.removeAttribute('aria-label');
     }
-    el.textContent = pre + from.toFixed(dec) + post;
-    setTimeout(function () { requestAnimationFrame(frame); }, delay);
+    num.textContent = pre + '0' + post;
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) {
+    $$('[data-m-count]').forEach(function (el) {
+      var t = el.textContent;
+      if (!/\d/.test(t) || el.children.length) return;
+      el.textContent = '';
+      var num = d.createElement('span'), sr = d.createElement('span');
+      num.setAttribute('aria-hidden', 'true'); num.textContent = t;
+      sr.className = 'm-sr'; sr.textContent = t;
+      el.appendChild(num); el.appendChild(sr);
+      el.__mNum = num; el.__mFinal = t;
+    });
   }
 
-  /* ---------- Creature float: start after entrance, pause off-screen ---------- */
+  /* ---------- Creature: one 4.4s float after the entrance, then still ---------- */
   var creature = d.querySelector('.hero-creature');
-  if (creature && !reduce) {
-    setTimeout(function () { creature.classList.add('m-float'); }, 900);
-    if (hasIO) {
-      new IntersectionObserver(function (es) {
-        creature.classList.toggle('m-paused', !es[0].isIntersecting);
-      }).observe(creature);
-    }
-  }
+  if (creature && !reduce) setTimeout(function () { creature.classList.add('m-float'); }, 900);
 
   /* ---------- Phone sticky bar ----------
      Shown only after the top button pair has scrolled above the viewport,
@@ -135,24 +132,19 @@
 
   /* ---------- Earned moments ---------- */
 
-  /* (a) Payment timeline: "30 DAYS" counts 0 -> 30 in step with the line
-     drawing from Today to Day 30 (both 160ms delay, ~800ms). */
-  onScene('timeline', function (el) {
-    var days = el.querySelector('.cash-timeline__days');
-    if (days) { days.setAttribute('data-m-delay', 160); days.setAttribute('data-m-dur', 820); countUp(days); }
-  });
+  /* (a) Payment timeline and rate pair: CSS only; figures never hidden. */
 
   /* (b) Five become one: each role starts pushed away from the group centre
      (and alternately up/down), so they visibly gather; CSS does the move. */
   $$('[data-m-scene="five"]').forEach(function (el) {
     var roles = $$('[data-m-role]', el);
     if (!roles.length || reduce) return;
-    var box = el.getBoundingClientRect(), cx = box.left + box.width / 2;
-    var list = roles[0].parentNode.getBoundingClientRect(), cy = list.top + list.height / 2;
+    var list = roles[0].parentNode.getBoundingClientRect();
+    var cx = list.left + list.width / 2, cy = list.top + list.height / 2;
     roles.forEach(function (r, i) {
       var b = r.getBoundingClientRect();
-      var dx = ((b.left + b.width / 2) - cx) * 0.45;
-      var dy = ((b.top + b.height / 2) - cy) * 0.6 + (i % 2 ? 14 : -14);
+      var dx = Math.max(-16, -b.left + 2, Math.min(16, w.innerWidth - b.right - 2, ((b.left + b.width / 2) - cx) * 0.2));
+      var dy = Math.max(-18, Math.min(18, ((b.top + b.height / 2) - cy) * 0.5)) + (i % 2 ? 8 : -8);
       r.style.setProperty('--m-i', i);
       r.style.setProperty('--m-dx', dx.toFixed(1) + 'px');
       r.style.setProperty('--m-dy', dy.toFixed(1) + 'px');
