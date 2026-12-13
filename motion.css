@@ -1,0 +1,203 @@
+/* =====================================================================
+   motion.css : all animation for the Bangkok guest page.
+   Rules: transform + opacity only. Content is visible by default.
+   Hidden start states apply only when ALL of these are true:
+     html.js (set by the inline head script), not html.m-off (failsafe),
+     and prefers-reduced-motion: no-preference.
+   ===================================================================== */
+
+:root {
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);   /* quint out: entrances, UI */
+  --m-expo: cubic-bezier(0.16, 1, 0.3, 1);    /* expo out: longer reveals */
+  --m-stagger: 70ms;
+}
+
+/* ---------- Top strip: day count + expiry (set before first paint) ---------- */
+html.m-expired [data-m-strip] { display: none; }
+.js [data-m-days]::after { content: var(--m-days, ""); }
+
+/* ---------- Buttons: tactile press, desktop hover, focus ring ---------- */
+.btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:active { transform: translateY(1px) scale(0.975); transition-duration: 60ms; }
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow, #F8FA68);
+  outline-offset: 3px;
+}
+.btn-primary:focus-visible { outline-color: #ffffff; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.975); }
+}
+
+/* ---------- Phone sticky bar ---------- */
+.mobile-sticky {
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.js:not(.m-off) .mobile-sticky {
+  transform: translate3d(0, calc(100% + 2px), 0);
+  transition: transform 280ms var(--m-ease);
+}
+.js:not(.m-off) .mobile-sticky.is-shown {
+  transform: none;
+  transition-duration: 360ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- First screen entrance (CSS only, starts on first frame) ----------
+     Headline and buttons are never hidden: the headline starts painted at
+     partial opacity and rises 14px; buttons do not move at all. */
+  .js .host-topbar,
+  .js [data-m-hero="from"] {
+    animation: m-fade 380ms var(--m-ease) both;
+  }
+  .js .hero-eyebrow,
+  .js [data-m-hero="eyebrow"] {
+    animation: m-rise-sm 420ms var(--m-ease) 60ms both;
+  }
+  .js .hero-headline {
+    animation: m-headline 620ms var(--m-expo) 40ms both;
+  }
+  .js .hero-creature {
+    animation: m-creature-in 760ms var(--m-ease) 80ms both;
+  }
+  .js .hero .host-cell,
+  .js [data-m-hero="line"] {
+    animation: m-rise-sm 440ms var(--m-ease) both;
+    animation-delay: calc(220ms + var(--m-i, 0) * 80ms);
+  }
+  .js .hero .host-cell:nth-child(2) { --m-i: 1; }
+  .js .hero .host-cell:nth-child(3) { --m-i: 2; }
+
+  /* One-time sheen across the first WhatsApp button as the entrance lands.
+     It never hides the button; the button is tappable from frame one. */
+  .js [data-m-hero-cta] .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+  .js [data-m-hero-cta] .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: -2px auto -2px 0;
+    width: 40%;
+    background: rgba(255, 255, 255, 0.55);
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    animation: m-sheen 520ms var(--m-ease) 520ms 1 both;
+  }
+
+  /* Creature: a slow, shallow float once the entrance is done. Paused off-screen. */
+  .js .hero-creature.m-float {
+    animation: m-float 7.5s ease-in-out infinite alternate;
+  }
+  .js .hero-creature.m-float.m-paused { animation-play-state: paused; }
+
+  /* ---------- Scroll reveals ----------
+     [data-m]            one element
+     [data-m-stagger]    its direct children, staggered (index set by JS) */
+  .js:not(.m-off) [data-m],
+  .js:not(.m-off) [data-m-stagger] > * {
+    transition:
+      opacity 460ms var(--m-ease),
+      transform 560ms var(--m-ease);
+    transition-delay: calc(var(--m-i, 0) * var(--m-stagger));
+  }
+  .js:not(.m-off) [data-m]:not(.is-in),
+  .js:not(.m-off) [data-m-stagger]:not(.is-in) > * {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  .js:not(.m-off) [data-m="fade"]:not(.is-in) { transform: none; }
+}
+
+/* Reduced motion: no travel at all. Sticky bar fades instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .js:not(.m-off) .mobile-sticky {
+    transform: none;
+    opacity: 0;
+    transition: opacity 160ms linear;
+  }
+  .js:not(.m-off) .mobile-sticky.is-shown { opacity: 1; }
+  .btn, .btn:hover, .btn:active { transform: none; }
+}
+
+@keyframes m-fade { from { opacity: 0; } }
+@keyframes m-rise-sm { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+@keyframes m-headline { from { opacity: 0.3; transform: translate3d(0, 14px, 0); } }
+@keyframes m-creature-in { from { opacity: 0; transform: scale(1.04); } }
+@keyframes m-sheen {
+  0%   { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-18deg); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(320%, 0, 0) skewX(-18deg); }
+}
+@keyframes m-float {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -5px, 0); }
+}
+
+/* =====================================================================
+   Earned moments. Start states live only under html.js (not m-off) with
+   motion allowed; the static HTML/CSS is always the finished picture.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* (a) Payment timeline: Today -> Day 30 line draws while "30 DAYS" counts,
+         then "0%" lands with weight and the Day 30 node arrives. */
+  .js:not(.m-off) [data-m-scene="timeline"] .pay-timeline__line {
+    transform-origin: 0 50%;
+    transition: transform 820ms cubic-bezier(0.65, 0, 0.35, 1) 160ms;
+  }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .pay-timeline__line { transform: scaleX(0); }
+
+  .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__node--start,
+  .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__days {
+    transition: opacity 320ms var(--m-ease), transform 420ms var(--m-ease);
+  }
+  .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__node--end {
+    transition: opacity 360ms var(--m-ease) 900ms, transform 480ms var(--m-ease) 900ms;
+  }
+  .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__rate,
+  .js:not(.m-off) [data-m-scene="timeline"] .cash-timeline__sep {
+    display: inline-block;
+    transition: opacity 200ms linear 980ms, transform 520ms cubic-bezier(0.2, 1.4, 0.4, 1) 980ms;
+  }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__node--start { opacity: 0; transform: translate3d(0, 8px, 0); }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__node--end { opacity: 0; transform: translate3d(-10px, 0, 0); }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__days { opacity: 0; }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__sep { opacity: 0; }
+  .js:not(.m-off) [data-m-scene="timeline"]:not(.is-in) .cash-timeline__rate { opacity: 0; transform: scale(1.35); }
+
+  /* Lender 1% to 6% appears, then Mina 0% lands a beat later, heavier. */
+  .js:not(.m-off) [data-m-scene="rate"] .rate-compare__box {
+    transition: opacity 360ms var(--m-ease), transform 460ms var(--m-ease);
+  }
+  .js:not(.m-off) [data-m-scene="rate"] .rate-compare__box--mina { transition-delay: 220ms; }
+  .js:not(.m-off) [data-m-scene="rate"] .rate-compare__val--mina {
+    display: inline-block;
+    transition: transform 560ms cubic-bezier(0.2, 1.4, 0.4, 1) 300ms;
+  }
+  .js:not(.m-off) [data-m-scene="rate"]:not(.is-in) .rate-compare__box { opacity: 0; transform: translate3d(0, 12px, 0); }
+  .js:not(.m-off) [data-m-scene="rate"]:not(.is-in) .rate-compare__val--mina { transform: scale(1.3); }
+
+  /* (b) Five become one: the five roles start scattered and slightly apart,
+         gather into their row, then the Mina mark settles under them. */
+  .js:not(.m-off) [data-m-scene="five"] [data-m-role] {
+    transition: opacity 380ms var(--m-ease), transform 640ms var(--m-expo);
+    transition-delay: calc(var(--m-i, 0) * 60ms);
+  }
+  .js:not(.m-off) [data-m-scene="five"]:not(.is-in) [data-m-role] {
+    opacity: 0;
+    transform: translate3d(var(--m-dx, 0), var(--m-dy, 0), 0);
+  }
+  .js:not(.m-off) [data-m-scene="five"] .five-to-one__arrow {
+    transition: opacity 260ms var(--m-ease) 560ms, transform 360ms var(--m-ease) 560ms;
+  }
+  .js:not(.m-off) [data-m-scene="five"] .five-to-one__target {
+    transition: opacity 300ms var(--m-ease) 700ms, transform 520ms cubic-bezier(0.2, 1.3, 0.4, 1) 700ms;
+  }
+  .js:not(.m-off) [data-m-scene="five"]:not(.is-in) .five-to-one__arrow { opacity: 0; transform: translate3d(0, -8px, 0); }
+  .js:not(.m-off) [data-m-scene="five"]:not(.is-in) .five-to-one__target { opacity: 0; transform: scale(0.88); }
+}
