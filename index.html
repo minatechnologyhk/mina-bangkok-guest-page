@@ -10,7 +10,7 @@
   <!-- Open Graph / WhatsApp & Social Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="More cash for your ads, from the three hosts of the Bangkok party." />
-  <meta property="og:description" content="Mina: We ship your orders now. You pay 30 days later, with 0% interest when you pay on time. Plus guest offers from PowerAds and Slash." />
+  <meta property="og:description" content="We ship your orders now. You pay 30 days later, with 0% interest when you pay on time. For guests of the Bangkok Ecom 1% Closing Party." />
   <meta property="og:image" content="assets/img/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,6 +25,7 @@
   <link rel="icon" href="assets/img/mina-logo-white.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/DMSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/DMSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
@@ -395,8 +396,11 @@
           <!-- PowerAds -->
           <article class="cohost-card">
             <div class="cohost-card__head">
-              <img class="cohost-card__mark" src="assets/img/powerads-zeus.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />
-              <h3 class="cohost-card__name">PowerAds</h3>
+              <h3 class="sr-only">PowerAds</h3>
+              <span class="powerads-lockup powerads-lockup--card" aria-hidden="true">
+                <img src="assets/img/powerads-zeus.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
+                <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
+              </span>
             </div>
             <p class="cohost-card__sub">Your whole top-up goes to ads</p>
             <ul data-m-stagger class="poster-list poster-list--quiet">

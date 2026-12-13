@@ -47,6 +47,14 @@
 }
 
 @font-face {
+  font-family: "Cinzel";
+  src: url("assets/fonts/Cinzel-wordmark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "DM Sans Fallback";
   src: local("Arial"), local("Helvetica Neue");
   size-adjust: 103.5%;
@@ -242,12 +250,17 @@ a {
   margin: 0 0 12px;
 }
 
+h3 {
+  font-size: var(--t-lg);
+}
+
 .lead {
   font-size: var(--t-body);
   line-height: 1.5;
   color: var(--text-soft);
   margin: 0 0 12px;
-  max-width: 62ch;
+  max-width: 36rem;
+  text-wrap: pretty;
 }
 
 .lead--bright {
@@ -405,20 +418,26 @@ a {
 .hero-stage {
   position: relative;
   display: block;
-  padding-top: 8px;
+  padding-top: 0;
 }
 
 .hero-creature {
-  position: absolute;
-  top: -10px;
-  right: -34px;
-  width: 244px;
-  max-width: none;
-  margin: 0;
-  opacity: 0.38;
+  position: static;
+  opacity: 1;
+  height: 112px;
+  width: auto;
+  max-width: 100%;
+  margin: -2px auto 4px;
   pointer-events: none;
   user-select: none;
-  z-index: 0;
+}
+
+@media (max-width: 767px) and (min-height: 760px) {
+  .hero-creature {
+    width: 100%;
+    height: auto;
+    margin: 0 0 6px;
+  }
 }
 
 .hero-eyebrow {
@@ -448,10 +467,8 @@ a {
 
   .hero-creature {
     position: static;
-    top: auto;
-    right: auto;
     opacity: 1;
-    z-index: auto;
+    height: auto;
     width: 420px;
     max-width: 520px;
     margin: 0 auto 10px;
@@ -553,12 +570,26 @@ a {
 }
 
 .powerads-wordmark {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text);
   line-height: 1;
+}
+
+.powerads-lockup--card {
+  gap: 8px;
+}
+
+.powerads-lockup--card img {
+  height: 24px;
+  width: 24px;
+}
+
+.powerads-lockup--card .powerads-wordmark {
+  font-size: 22px;
 }
 
 .host-cell p {
@@ -611,7 +642,11 @@ a {
   }
 
   .powerads-wordmark {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
+  }
+
+  .powerads-lockup--card .powerads-wordmark {
+    font-size: 22px;
   }
 
   .host-cell p {
@@ -652,7 +687,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.94rem;
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1026,7 +1061,7 @@ a {
 .rate-compare__val {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 6.4vw, 2.4rem);
+  font-size: 24px;
   line-height: 0.9;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -1187,6 +1222,7 @@ a {
   list-style: none;
   margin: 14px 0 0;
   padding: 0;
+  max-width: 36rem;
   border-top: 1px solid var(--purple-line);
 }
 
@@ -1222,6 +1258,11 @@ a {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0 28px;
+    max-width: 100%;
+  }
+
+  .poster-list--two-col li {
+    max-width: 36rem;
   }
 }
 
@@ -1290,6 +1331,7 @@ a {
   font-size: var(--t-body);
   line-height: 1.48;
   color: var(--text-soft);
+  max-width: 36rem;
 }
 
 /* ---------- SIX CLIENT LOGOS (POSTER HAIRLINE ROW, OFFICIAL WHITE LOGOS) ---------- */
@@ -1369,6 +1411,7 @@ a {
 .client-tile img.padded-white {
   max-height: 40px;
   max-width: 86%;
+  filter: brightness(0) invert(1);
 }
 
 .client-tile img.invert-white {
@@ -1484,12 +1527,12 @@ a {
   line-height: 1.55;
   color: var(--text);
   margin: 0 0 14px;
-  max-width: 34ch;
+  max-width: 36rem;
 }
 
 @media (min-width: 768px) {
   .note-card__body {
-    max-width: 58ch;
+    max-width: 36rem;
   }
 }
 
@@ -1658,13 +1701,7 @@ a {
 }
 
 .closing-clouds-right {
-  position: absolute;
-  right: 16px;
-  top: 12px;
-  width: 150px;
-  opacity: 0.55;
-  pointer-events: none;
-  user-select: none;
+  display: none;
 }
 
 .closing-box {
@@ -1676,9 +1713,24 @@ a {
   padding: 22px 18px;
 }
 
+.closing-box .display-xl {
+  font-size: clamp(2rem, 8.8vw, 4.25rem);
+}
+
 @media (min-width: 768px) {
   .closing-section {
     padding: 60px 0;
+  }
+
+  .closing-clouds-right {
+    display: block;
+    position: absolute;
+    right: 24px;
+    top: 18px;
+    width: 190px;
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
   }
 
   .closing-box {
@@ -1691,7 +1743,7 @@ a {
   line-height: 1.5;
   color: var(--text-soft);
   margin: 12px 0 0;
-  max-width: 54ch;
+  max-width: 36rem;
 }
 
 .closing-box__last {
@@ -1701,6 +1753,7 @@ a {
   font-size: var(--t-body);
   font-weight: 700;
   color: var(--yellow);
+  max-width: 36rem;
 }
 
 /* ---------- FOOTER (48px+ TAP TARGETS, COMPACT SINGLE ROW ON PHONE) ---------- */
@@ -1806,11 +1859,11 @@ a {
 }
 
 .mobile-sticky .btn-primary {
-  font-size: 0.84rem;
+  font-size: var(--t-legal);
 }
 
 .mobile-sticky .btn-secondary {
-  font-size: 0.78rem;
+  font-size: var(--t-legal);
   line-height: 1.15;
 }
 
@@ -1833,11 +1886,11 @@ a {
   }
 
   .mobile-sticky .btn-primary {
-    font-size: 0.8125rem;
+    font-size: var(--t-legal);
   }
 
   .mobile-sticky .btn-secondary {
-    font-size: 0.78rem;
+    font-size: var(--t-legal);
   }
 
   .mobile-sticky .btn-secondary .btn-icon {
