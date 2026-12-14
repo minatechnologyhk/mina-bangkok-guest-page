@@ -31,6 +31,7 @@
   <link rel="preload" href="assets/fonts/DMSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
+  <link rel="stylesheet" href="c1.css" />
   <script>(function(h,w){h.classList.add('js');if(w.innerHeight>=760)h.classList.add('m-tall');(w.mDays=function(){var t=new Date(),n=Math.round((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n<0)h.classList.add('m-expired');else h.style.setProperty('--m-days','"\\0000a0\\0000b7\\0000a0'+(n?n+(n>1?' days':' day')+' left':'Last day')+'"')})();setTimeout(function(){w.mOK||h.classList.add('m-off')},3000)})(document.documentElement,window)</script>
 </head>
 <body>
@@ -141,11 +142,17 @@
       which copies the first 8 pictures (in file-name order) from the public Drive folder.
       Do not edit between the two markers by hand. To change the pictures, change the folder.
     -->
-    <section class="photo-section" aria-label="Event photos">
+    <section class="photo-section" aria-label="Event photos" hidden>
       <div class="wrap">
         <!-- PHOTOS:START -->
         <!-- PHOTOS:END -->
-        <div class="photo-meta">
+      </div>
+      <div class="night">
+        <img class="night__sky" alt="" aria-hidden="true" loading="lazy" decoding="async"
+          src="assets/img/c1/skyline-720.webp"
+          srcset="assets/img/c1/skyline-720.webp 720w, assets/img/c1/skyline.webp 1200w"
+          sizes="(max-width: 767px) 100vw, 1060px" width="1200" height="607" />
+        <div class="wrap night__meta photo-meta">
           <p class="photo-caption">Thursday night at Akara Hanuman.</p>
           <a class="photo-link" href="https://drive.google.com/drive/folders/1rAf9c-27Ga-d-6yE2nGNk2Wu8jtiNqZy" target="_blank" rel="noopener noreferrer">See and download all the photos<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
@@ -153,100 +160,94 @@
     </section>
 
     <!-- ==================== CASH STUCK IN STOCK / 30-DAY 0% CREDIT LINE ==================== -->
-    <section class="section section--ink section--yellow-top" id="credit-terms">
+    <section class="section section--ink section--cash" id="credit-terms">
       <div class="wrap">
-        <h2 data-m class="display-lg">Your cash is tied up in stock</h2>
-        <p class="lead">You paid for that stock up front. That money could be going into ads.</p>
-        <p class="lead lead--bright">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
-
-        <!-- 30-Day Cash Timeline Visual (Allowed Labels Only) -->
-        <div class="cash-timeline" data-m-scene="timeline" role="group" aria-label="30-day payment timeline">
-          <div class="cash-timeline__top">
-            <span class="cash-timeline__days">30 DAYS</span>
-            <span class="cash-timeline__sep" aria-hidden="true">&middot;</span>
-            <span class="cash-timeline__rate">0%</span>
+        <div class="split split--cash">
+          <div class="split__text">
+            <h2 data-m class="display-lg">Your cash is tied up in stock</h2>
+            <p class="lead">You paid for that stock up front. That money could be going into ads.</p>
+            <p class="lead lead--bright">We ship the order today. You pay us 30 days later, after your customer has already paid you.</p>
           </div>
-          <div class="cash-timeline__bar">
-            <div class="cash-timeline__node cash-timeline__node--start">
-              <span class="cash-timeline__day">Today</span>
-              <span class="cash-timeline__action">We ship</span>
+
+          <!-- 30 days drawn as 30 day-cells: shipped today, paid on day 30 -->
+          <div class="cash-timeline split__pic" data-m-scene="timeline" role="group" aria-label="30-day payment timeline">
+            <div class="cash-timeline__top">
+              <span class="cash-timeline__days">30 DAYS</span>
+              <span class="cash-timeline__rate">0%</span>
             </div>
-            <div class="cash-timeline__track" aria-hidden="true">
-              <span class="pay-timeline__line"></span>
+            <div class="ruler" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <div class="cash-timeline__node cash-timeline__node--end">
-              <span class="cash-timeline__day">Day 30</span>
-              <span class="cash-timeline__action">You pay</span>
+            <div class="cash-timeline__bar">
+              <div class="cash-timeline__node cash-timeline__node--start">
+                <span class="cash-timeline__day">Today</span>
+                <span class="cash-timeline__action">We ship</span>
+              </div>
+              <div class="cash-timeline__node cash-timeline__node--end">
+                <span class="cash-timeline__day">Day 30</span>
+                <span class="cash-timeline__action">You pay</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Three Payment Rows (Fulfillment First & Largest) -->
-        <div class="terms-stack" data-m-stagger>
-          <div class="term-row term-row--featured">
-            <div class="term-row__figure">
-              <span class="term-row__big">30 DAYS</span>
-            </div>
-            <p class="term-row__copy"><strong>Fulfillment:</strong> due 30 days after each order ships</p>
+        <!-- Three payment terms, each with its own small schedule -->
+        <div class="terms" data-m-stagger>
+          <div class="term term--ship">
+            <div class="term__sched" aria-hidden="true"><b class="term__seg term__seg--wait"></b><b class="term__pin">30 DAYS</b></div>
+            <p class="term__copy"><strong>Fulfillment:</strong> due 30 days after each order ships</p>
           </div>
-          <div class="terms-pair">
-            <div class="term-row">
-              <div class="term-row__figure">
-                <span class="term-row__num">30 DAYS</span>
-              </div>
-              <p class="term-row__copy"><strong>Shipping your stock:</strong> due 30 days after your goods ship</p>
-            </div>
-            <div class="term-row">
-              <div class="term-row__figure">
-                <span class="term-row__num">70% / 30 DAYS</span>
-              </div>
-              <p class="term-row__copy"><strong>Production:</strong> 70% due 30 days after production ends. First orders start with a 30% deposit. Once you have a payment history, there's no deposit.</p>
-            </div>
+          <div class="term">
+            <div class="term__sched" aria-hidden="true"><b class="term__seg term__seg--wait"></b><b class="term__pin">30 DAYS</b></div>
+            <p class="term__copy"><strong>Shipping your stock:</strong> due 30 days after your goods ship</p>
+          </div>
+          <div class="term term--prod">
+            <div class="term__sched term__sched--split" aria-hidden="true"><b class="term__part term__part--dep">30%</b><b class="term__part term__part--due">70% / 30 DAYS</b></div>
+            <p class="term__copy"><strong>Production:</strong> 70% due 30 days after production ends. First orders start with a 30% deposit. Once you have a payment history, there's no deposit.</p>
           </div>
         </div>
 
-        <!-- Desktop 2-col band: Lender vs Mina rate pair + $300M credit proof -->
-        <div class="money-pair">
-          <div class="money-pair__rate">
-            <!-- Lender 1% to 6% vs Mina 0% Side-by-Side Comparison -->
-            <div class="rate-compare">
-              <div class="rate-compare__pair" data-m-scene="rate">
-                <div class="rate-compare__box rate-compare__box--lender">
-                  <span class="rate-compare__label">A lender</span>
-                  <span class="rate-compare__val">1% to 6%</span>
-                </div>
-                <div class="rate-compare__box rate-compare__box--mina">
-                  <span class="rate-compare__label rate-compare__label--mina">Mina credit line</span>
-                  <span class="rate-compare__val rate-compare__val--mina">0%</span>
-                </div>
-              </div>
-              <p class="rate-compare__text">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
+        <!-- Lender vs Mina as real bars on one 0 to 6% scale -->
+        <div class="split split--rate">
+          <div class="rate-bars split__pic" data-m-scene="rate" aria-hidden="true">
+            <div class="rate-bar rate-bar--lender">
+              <span class="rate-bar__label">A lender</span>
+              <div class="rate-bar__track"><b class="rate-bar__fill"><b class="rate-bar__min"></b></b></div>
+              <span class="rate-bar__val">1% to 6%</span>
             </div>
-
+            <div class="rate-bar rate-bar--mina">
+              <span class="rate-bar__label">Mina credit line</span>
+              <div class="rate-bar__track"><b class="rate-bar__zero"></b></div>
+              <span class="rate-bar__val">0%</span>
+            </div>
+          </div>
+          <div class="split__text">
+            <p class="rate-compare__text">A lender charges 1% to 6% every 30 days to fund the same order. On a Mina credit line you pay 0% when you pay on time.</p>
             <p class="body-p">You can keep your factory. Fulfillment goes on the credit line even if we don't make your product.</p>
           </div>
+        </div>
+      </div>
 
-          <!-- Big Proof Figure: $300M -->
-          <div class="stat-banner">
-            <img class="stat-banner__clouds" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <p class="stat-banner__figure">
-              <span class="stat-banner__prefix">Over</span>
-              <span class="stat-banner__num" data-m-count>$300M</span>
-              <span class="stat-banner__rest">issued in lines of credit for our clients</span>
-            </p>
-            <p class="stat-banner__note">Credit lines are set after a short review.</p>
-          </div>
+      <!-- $300M as a whole yellow field -->
+      <div class="field-300">
+        <img class="field-300__art" src="assets/img/himmapan-clouds-right-900.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="900" height="463" />
+        <div class="wrap">
+          <p class="field-300__figure">
+            <span class="field-300__prefix">Over</span>
+            <span class="field-300__num" data-m-count>$300M</span>
+            <span class="field-300__rest">issued in lines of credit for our clients</span>
+          </p>
+          <p class="field-300__note">Credit lines are set after a short review.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== WHAT YOU GET AS A BANGKOK GUEST (OFFER CARD) ==================== -->
-    <section class="section section--midnight" id="guest-offer">
+    <!-- ==================== WHAT YOU GET AS A BANGKOK GUEST (GUEST PASS) ==================== -->
+    <section class="section section--purple" id="guest-offer">
       <div class="wrap">
-        <div class="offer-card">
-          <h2 class="display-lg offer-card__title">What you get as a Bangkok guest</h2>
-
-          <ul class="offer-list" data-m-stagger>
+        <h2 class="display-lg offer-title">What you get as a Bangkok guest</h2>
+        <div class="pass" data-m-scene="pass">
+          <ul class="pass__list offer-list" data-m-stagger>
             <li class="offer-list__item offer-list__item--hero">
               <span class="offer-list__num">$30,000</span>
               <span class="offer-list__text">A welcome bonus of up to <strong>$30,000</strong> when you start with Mina, if you book by <strong>December 31</strong>. Terms apply.</span>
@@ -260,8 +261,7 @@
               <span class="offer-list__text">A written cost comparison within 48 hours of your call</span>
             </li>
           </ul>
-
-          <div class="btn-row">
+          <div class="btn-row pass__ctas">
             <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20When%20can%20we%20talk%3F" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
               <svg class="btn-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
               <span>Message us on WhatsApp<span class="sr-only"> (opens in a new tab)</span></span>
@@ -275,27 +275,93 @@
       </div>
     </section>
 
-    <!-- ==================== STAY IN STOCK WHILE THE ADS SCALE ==================== -->
-    <section class="section section--ink section--yellow-top">
+    <!-- ==================== STAY IN STOCK WHILE THE ADS SCALE (ROUTE MAP) ==================== -->
+    <section class="section section--midnight section--stock">
       <div class="wrap">
-        <h2 data-m class="display-lg">Stay in stock while the ads scale</h2>
-
-        <ul data-m-stagger class="poster-list poster-list--two-col">
-          <li>We charter our own space on planes from China to the U.S.</li>
-          <li>Stock in our China warehouse ships order by order with duties paid, so your customer pays nothing at the door.</li>
-          <li>Your best sellers go in bulk to Mina-run warehouses in California and Delaware.</li>
-          <li>Shipping costs 10% to 20% less than forwarders.</li>
-        </ul>
-
-        <!-- Proof Figures: 10x in 90 days & 22% -->
-        <div class="proof-grid" data-m-stagger>
-          <div class="proof-card">
-            <p class="proof-card__figure"><span class="proof-card__num" data-m-count>10x</span> <span class="proof-card__sub">in 90 days</span></p>
-            <p class="proof-card__text">A TikTok Shop beauty brand grew 10x in 90 days after its serum went viral.</p>
+        <div class="split split--stock">
+          <div class="split__text">
+            <h2 data-m class="display-lg">Stay in stock while the ads scale</h2>
+            <ul data-m-stagger class="route-list">
+              <li class="route-list__item route-list__item--air">We charter our own space on planes from China to the U.S.</li>
+              <li class="route-list__item route-list__item--cn">Stock in our China warehouse ships order by order with duties paid, so your customer pays nothing at the door.</li>
+              <li class="route-list__item route-list__item--wh">Your best sellers go in bulk to Mina-run warehouses in California and Delaware.</li>
+              <li class="route-list__item route-list__item--cost">Shipping costs 10% to 20% less than forwarders.</li>
+            </ul>
           </div>
-          <div class="proof-card">
-            <p class="proof-card__figure"><span class="proof-card__num" data-m-count>22%</span></p>
-            <p class="proof-card__text">A supplement brand cut 22% off the cost to make and deliver each unit.</p>
+
+          <!-- Abstract map: our China warehouse, air route, Mina-run warehouses in California and Delaware. No durations. -->
+          <div class="route-map split__pic" data-m-scene="route">
+            <svg class="route-map__svg route-map__svg--phone" viewBox="8 22 396 292" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="c1-dots-m" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="1.55" fill="#7A69F3" />
+                </pattern>
+              </defs>
+              <path class="route-map__land" fill="url(#c1-dots-m)" d="M21.8 92.3 L26.8 102.2 L37.3 109.5 L41.2 122.5 L49.2 132.8 L66.1 140.9 L77.2 142.2 L88.4 142.7 L107.8 140.9 L112.2 155.6 L117.6 169.8 L123.7 171.0 L141.0 164.2 L146.4 169.3 L154.3 171.5 L159.7 169.3 L166.2 165.9 L176.6 163.7 L184.2 156.4 L187.8 150.4 L191.4 141.8 L196.0 129.8 L192.4 122.0 L190.3 114.7 L186.3 111.7 L191.7 105.2 L198.2 101.8 L192.8 100.5 L185.2 101.0 L181.3 96.2 L181.6 93.6 L193.2 86.8 L197.5 88.0 L194.2 94.5 L202.2 91.1 L205.0 89.8 L213.3 82.9 L218.7 84.2 L223.8 79.9 L227.7 79.9 L227.4 73.0 L229.9 69.1 L229.2 57.1 L241.8 54.1 L236.0 54.5 L227.4 51.9 L216.2 48.1 L209.4 34.7 L196.4 32.6 L189.9 36.5 L185.6 47.2 L177.3 48.1 L173.0 56.7 L188.1 61.4 L182.0 61.8 L160.0 74.3 L154.6 78.2 L139.2 81.2 L123.7 79.4 L103.9 78.6 L100.3 72.1 L84.4 62.7 L82.3 57.1 L73.3 50.6 L65.4 55.4 L63.9 60.1 L54.2 66.5 L53.5 67.8 L45.2 69.1 L48.4 76.4 L45.9 81.2 L36.9 85.5 L31.5 88.5 L22.5 92.3 Z" />
+              <path class="route-map__land" fill="url(#c1-dots-m)" d="M189.1 204.1 L190.9 213.5 L191.6 231.6 L192.3 241.1 L197.4 252.2 L203.8 263.4 L216.1 272.0 L225.1 271.6 L238.4 277.6 L248.5 277.6 L254.6 275.5 L261.8 284.9 L267.2 287.5 L273.0 284.1 L279.8 293.9 L288.1 300.8 L287.4 292.7 L296.0 286.6 L300.3 284.5 L312.2 287.1 L316.9 286.6 L315.4 282.3 L321.2 281.5 L326.6 281.5 L332.0 284.5 L336.7 283.6 L340.6 291.8 L343.5 300.0 L346.4 304.3 L349.6 301.3 L347.8 290.1 L345.0 280.2 L347.1 274.2 L353.6 267.7 L357.9 265.1 L365.8 260.4 L364.4 253.5 L366.2 246.6 L367.6 244.9 L371.6 238.9 L373.0 236.3 L379.5 234.6 L386.0 232.9 L383.5 229.0 L383.8 225.2 L390.3 221.3 L396.8 219.6 L393.9 209.7 L388.9 208.4 L383.1 217.0 L369.1 218.7 L363.3 222.1 L353.2 225.6 L353.2 227.7 L341.4 233.3 L338.8 230.7 L341.4 226.9 L340.6 217.4 L333.1 214.0 L323.7 208.4 L315.4 205.8 L305.7 204.5 L296.7 199.8 L295.3 201.5 L195.2 201.5 L189.1 204.1 Z" />
+              <path class="route-map__arc route-map__arc--de" d="M166.9 161.6 A133.8 133.8 0 0 1 366.2 244.5" />
+              <path class="route-map__arc" d="M166.9 161.6 A70.1 70.1 0 0 1 213.2 264.7" />
+              <g class="route-map__plane route-map__plane--m">
+                <path transform="translate(222.3 232.1) rotate(91.6)" d="M10 0 C10 -1 9 -1.4 8 -1.4 L3 -1.4 L-3 -9 L-5.5 -9 L-2 -1.4 L-7 -1.4 L-9.5 -4.5 L-11.5 -4.5 L-10 0 L-11.5 4.5 L-9.5 4.5 L-7 1.4 L-2 1.4 L-5.5 9 L-3 9 L3 1.4 L8 1.4 C9 1.4 10 1 10 0 Z" />
+              </g>
+              <g class="route-map__wh route-map__wh--cn"><rect x="158.9" y="153.6" width="16" height="16" rx="2" /></g>
+              <g class="route-map__wh route-map__wh--ca"><rect x="205.2" y="256.7" width="16" height="16" rx="2" /></g>
+              <g class="route-map__wh route-map__wh--de"><rect x="358.2" y="236.5" width="16" height="16" rx="2" /></g>
+            </svg>
+            <svg class="route-map__svg route-map__svg--wide" viewBox="12 24 548 158" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="c1-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="1.55" fill="#7A69F3" />
+                </pattern>
+              </defs>
+              <path class="route-map__land" fill="url(#c1-dots)" d="M21.8 92.3 L26.8 102.2 L37.3 109.5 L41.2 122.5 L49.2 132.8 L66.1 140.9 L77.2 142.2 L88.4 142.7 L107.8 140.9 L112.2 155.6 L117.6 169.8 L123.7 171.0 L141.0 164.2 L146.4 169.3 L154.3 171.5 L159.7 169.3 L166.2 165.9 L176.6 163.7 L184.2 156.4 L187.8 150.4 L191.4 141.8 L196.0 129.8 L192.4 122.0 L190.3 114.7 L186.3 111.7 L191.7 105.2 L198.2 101.8 L192.8 100.5 L185.2 101.0 L181.3 96.2 L181.6 93.6 L193.2 86.8 L197.5 88.0 L194.2 94.5 L202.2 91.1 L205.0 89.8 L213.3 82.9 L218.7 84.2 L223.8 79.9 L227.7 79.9 L227.4 73.0 L229.9 69.1 L229.2 57.1 L241.8 54.1 L236.0 54.5 L227.4 51.9 L216.2 48.1 L209.4 34.7 L196.4 32.6 L189.9 36.5 L185.6 47.2 L177.3 48.1 L173.0 56.7 L188.1 61.4 L182.0 61.8 L160.0 74.3 L154.6 78.2 L139.2 81.2 L123.7 79.4 L103.9 78.6 L100.3 72.1 L84.4 62.7 L82.3 57.1 L73.3 50.6 L65.4 55.4 L63.9 60.1 L54.2 66.5 L53.5 67.8 L45.2 69.1 L48.4 76.4 L45.9 81.2 L36.9 85.5 L31.5 88.5 L22.5 92.3 Z" />
+              <path class="route-map__land" fill="url(#c1-dots)" d="M339.1 54.1 L340.9 63.5 L341.6 81.6 L342.3 91.1 L347.4 102.2 L353.8 113.4 L366.1 122.0 L375.1 121.6 L388.4 127.6 L398.5 127.6 L404.6 125.5 L411.8 134.9 L417.2 137.5 L423.0 134.1 L429.8 143.9 L438.1 150.8 L437.4 142.7 L446.0 136.6 L450.3 134.5 L462.2 137.1 L466.9 136.6 L465.4 132.3 L471.2 131.5 L476.6 131.5 L482.0 134.5 L486.7 133.6 L490.6 141.8 L493.5 150.0 L496.4 154.3 L499.6 151.3 L497.8 140.1 L495.0 130.2 L497.1 124.2 L503.6 117.7 L507.9 115.1 L515.8 110.4 L514.4 103.5 L516.2 96.6 L517.6 94.9 L521.6 88.9 L523.0 86.3 L529.5 84.6 L536.0 82.9 L533.5 79.0 L533.8 75.2 L540.3 71.3 L546.8 69.6 L543.9 59.7 L538.9 58.4 L533.1 67.0 L519.1 68.7 L513.3 72.1 L503.2 75.6 L503.2 77.7 L491.4 83.3 L488.8 80.7 L491.4 76.9 L490.6 67.4 L483.1 64.0 L473.7 58.4 L465.4 55.8 L455.7 54.5 L446.7 49.8 L445.3 51.5 L345.2 51.5 L339.1 54.1 Z" />
+
+              <!-- Air routes -->
+              <path class="route-map__arc route-map__arc--de" d="M166.9 161.6 A213.4 213.4 0 0 1 516.2 94.5" />
+              <path class="route-map__arc" d="M166.9 161.6 A125.1 125.1 0 0 1 363.2 114.7" />
+
+              <!-- Plane: rotates about the arc centre (282.2, 210.1), so it flies exactly on the line -->
+              <g class="route-map__plane">
+                <path transform="translate(329.1 94.1) rotate(22)" d="M10 0 C10 -1 9 -1.4 8 -1.4 L3 -1.4 L-3 -9 L-5.5 -9 L-2 -1.4 L-7 -1.4 L-9.5 -4.5 L-11.5 -4.5 L-10 0 L-11.5 4.5 L-9.5 4.5 L-7 1.4 L-2 1.4 L-5.5 9 L-3 9 L3 1.4 L8 1.4 C9 1.4 10 1 10 0 Z" />
+              </g>
+
+              <!-- Warehouses -->
+              <g class="route-map__wh route-map__wh--cn"><rect x="158.9" y="153.6" width="16" height="16" rx="2" /></g>
+              <g class="route-map__wh route-map__wh--ca"><rect x="355.2" y="106.7" width="16" height="16" rx="2" /></g>
+              <g class="route-map__wh route-map__wh--de"><rect x="508.2" y="86.5" width="16" height="16" rx="2" /></g>
+
+              <!-- Labels: place names already in the copy -->
+            </svg>
+            <div class="route-map__labels" aria-hidden="true">
+              <span class="route-map__label route-map__country" style="--px:15.66%;--py:32.88%;--pa:0%;--wx:19.34%;--wy:59.49%;--wa:0%">China</span>
+              <span class="route-map__label route-map__country" style="--px:72.73%;--py:78.77%;--pa:-50%;--wx:72.63%;--wy:37.97%;--wa:0%">U.S.</span>
+              <span class="route-map__label route-map__place" style="--px:51.77%;--py:94.52%;--pa:-50%;--wx:64.05%;--wy:78.48%;--wa:-50%">California</span>
+              <span class="route-map__label route-map__place" style="--px:98.99%;--py:88.36%;--pa:-100%;--wx:89.05%;--wy:65.82%;--wa:-50%">Delaware</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proof figures, each drawn as what it says -->
+        <div class="proofs">
+          <div class="proof proof--growth" data-m-scene="growth">
+            <div class="growth" aria-hidden="true">
+              <b class="growth__bar growth__bar--before"></b>
+              <b class="growth__bar growth__bar--after"></b>
+            </div>
+            <div class="proof__body">
+              <p class="proof-card__figure"><span class="proof-card__num" data-m-count>10x</span> <span class="proof-card__sub">in 90 days</span></p>
+              <p class="proof-card__text">A TikTok Shop beauty brand grew 10x in 90 days after its serum went viral.</p>
+            </div>
+          </div>
+          <div class="proof proof--cut" data-m-scene="cut">
+            <div class="proof__body">
+              <p class="proof-card__figure"><span class="proof-card__num" data-m-count>22%</span></p>
+              <p class="proof-card__text">A supplement brand cut 22% off the cost to make and deliver each unit.</p>
+            </div>
+            <div class="unit-cut" aria-hidden="true">
+              <b class="unit-cut__keep"></b><b class="unit-cut__off"></b>
+            </div>
           </div>
         </div>
 
@@ -313,58 +379,85 @@
       </div>
     </section>
 
-    <!-- ==================== PRODUCT DEVELOPMENT ==================== -->
-    <section class="section section--midnight">
+    <!-- ==================== PRODUCT DEVELOPMENT (LIGHT FIELD, ONCE) ==================== -->
+    <section class="section section--paper">
       <div class="wrap">
-        <h2 data-m class="display-lg">Your own formula or design</h2>
-        <p class="lead">If your best seller comes from a catalog, anyone can list the same thing next to yours. Our chemists, electrical engineers and food scientists build your own formula or design. Our specialists developed products at Dove, P&amp;G and Mondelez.</p>
+        <div class="split split--lab">
+          <div class="split__text">
+            <h2 data-m class="display-lg">Your own formula or design</h2>
+            <p class="lead">If your best seller comes from a catalog, anyone can list the same thing next to yours. Our chemists, electrical engineers and food scientists build your own formula or design. Our specialists developed products at Dove, P&amp;G and Mondelez.</p>
+          </div>
+          <!-- A catalog shelf of identical items, and one that is yours -->
+          <div class="shelf split__pic" data-m-scene="shelf" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="shelf__yours"></i>
+          </div>
+        </div>
 
-        <!-- Proof Figure: 9% to under 2% -->
-        <div class="proof-card proof-card--wide">
-          <p class="proof-card__figure"><span class="proof-card__num">9%</span> <span class="proof-card__sub">to</span> <span class="proof-card__num">under 2%</span></p>
-          <p class="proof-card__text">One cleaning brand's return rate went from 9% to under 2%, 60 days after we reformulated its product.</p>
+        <!-- 9% to under 2%: before and after bars on one scale -->
+        <div class="returns" data-m-scene="returns">
+          <div class="returns__chart" aria-hidden="true">
+            <div class="returns__col"><b class="returns__bar returns__bar--before"></b><span class="returns__val">9%</span></div>
+            <div class="returns__col"><b class="returns__bar returns__bar--after"></b><span class="returns__val returns__val--after">under 2%</span></div>
+          </div>
+          <div class="returns__text">
+            <p class="proof-card__text">One cleaning brand's return rate went from 9% to under 2%, 60 days after we reformulated its product.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ONE TEAM INSTEAD OF FIVE (5 -> 1 CONVERGENCE) ==================== -->
-    <section class="section section--ink" id="five-to-one">
+    <!-- ==================== ONE TEAM INSTEAD OF FIVE (FIVE TILES PULL INTO ONE) ==================== -->
+    <section class="section section--plum" id="five-to-one">
       <div class="wrap">
-        <h2 data-m class="display-lg">One team to deal with instead of five</h2>
-
-        <div class="five-to-one" data-m-scene="five" role="group" aria-label="Five vendors replaced by Mina">
-          <ul class="five-to-one__list">
-            <li class="five-node" data-m-role>Sourcing agent</li>
-            <li class="five-node" data-m-role>Factory</li>
-            <li class="five-node" data-m-role>Freight forwarder</li>
-            <li class="five-node" data-m-role>Warehouse</li>
-            <li class="five-node" data-m-role>Lender</li>
-          </ul>
-          <div class="five-to-one__arrow">
-            <span class="sr-only">becomes</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
-              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M19 12l-7 7-7-7"/>
-            </svg>
+        <div class="split split--five">
+          <div class="split__text">
+            <h2 data-m class="display-lg">One team to deal with instead of five</h2>
+            <p class="lead lead--bright">Mina handles all five for you. You get your own Slack channel with our team and a real-time dashboard for stock, orders and tracking.</p>
           </div>
-          <div class="five-to-one__target">
-            <img src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="108" height="28" loading="lazy" decoding="async" />
+          <div class="merge split__pic" data-m-scene="five" role="group" aria-label="Five vendors replaced by Mina">
+            <div class="merge__frame">
+              <div class="merge__logo">
+                <img src="assets/img/mina-logo-white.svg" alt="Ship with Mina" width="108" height="28" loading="lazy" decoding="async" />
+              </div>
+              <ul class="merge__list">
+                <li class="merge__tile">Sourcing agent</li>
+                <li class="merge__tile">Factory</li>
+                <li class="merge__tile">Freight forwarder</li>
+                <li class="merge__tile">Warehouse</li>
+                <li class="merge__tile">Lender</li>
+              </ul>
+            </div>
           </div>
         </div>
-
-        <p class="lead">Mina handles all five for you. You get your own Slack channel with our team and a real-time dashboard for stock, orders and tracking.</p>
       </div>
     </section>
 
-    <!-- ==================== WHY BOOK THIS MONTH ==================== -->
-    <section class="section section--midnight section--yellow-top">
+    <!-- ==================== WHY BOOK THIS MONTH (CALENDAR TO FEB 5) ==================== -->
+    <section class="section section--midnight section--book">
       <div class="wrap">
-        <h2 data-m class="display-lg">Why book this month</h2>
-
-        <ul data-m-stagger class="poster-list">
-          <li>Chinese New Year starts February 5 and factories slow down weeks before. If you want stock made before the break, book this month.</li>
-          <li>Your credit line needs a short review before your first order, so it's worth starting now.</li>
-          <li>There are no setup fees, no minimum contract and no monthly minimums. Keep your current factory and warehouse while you compare.</li>
-        </ul>
+        <div class="split split--book">
+          <div class="split__text">
+            <h2 data-m class="display-lg">Why book this month</h2>
+            <ul data-m-stagger class="poster-list poster-list--big">
+              <li>Chinese New Year starts February 5 and factories slow down weeks before. If you want stock made before the break, book this month.</li>
+              <li>Your credit line needs a short review before your first order, so it's worth starting now.</li>
+              <li>There are no setup fees, no minimum contract and no monthly minimums. Keep your current factory and warehouse while you compare.</li>
+            </ul>
+          </div>
+          <!-- Calendar from December to February 5. Marks: today (set by script), December 31, Feb 5. -->
+          <div class="cal split__pic" data-m-scene="cal" aria-hidden="true">
+            <div class="cal__months">
+<div class="cal__month cal__month--december"><span class="cal__name">December</span><div class="cal__grid"><i class="cal__pad"></i><i class="cal__d" data-d="2026-12-01"></i><i class="cal__d" data-d="2026-12-02"></i><i class="cal__d" data-d="2026-12-03"></i><i class="cal__d" data-d="2026-12-04"></i><i class="cal__d" data-d="2026-12-05"></i><i class="cal__d" data-d="2026-12-06"></i><i class="cal__d" data-d="2026-12-07"></i><i class="cal__d" data-d="2026-12-08"></i><i class="cal__d" data-d="2026-12-09"></i><i class="cal__d" data-d="2026-12-10"></i><i class="cal__d" data-d="2026-12-11"></i><i class="cal__d" data-d="2026-12-12"></i><i class="cal__d" data-d="2026-12-13"></i><i class="cal__d" data-d="2026-12-14"></i><i class="cal__d" data-d="2026-12-15"></i><i class="cal__d" data-d="2026-12-16"></i><i class="cal__d" data-d="2026-12-17"></i><i class="cal__d" data-d="2026-12-18"></i><i class="cal__d" data-d="2026-12-19"></i><i class="cal__d" data-d="2026-12-20"></i><i class="cal__d" data-d="2026-12-21"></i><i class="cal__d" data-d="2026-12-22"></i><i class="cal__d" data-d="2026-12-23"></i><i class="cal__d" data-d="2026-12-24"></i><i class="cal__d" data-d="2026-12-25"></i><i class="cal__d" data-d="2026-12-26"></i><i class="cal__d" data-d="2026-12-27"></i><i class="cal__d" data-d="2026-12-28"></i><i class="cal__d" data-d="2026-12-29"></i><i class="cal__d" data-d="2026-12-30"></i><i class="cal__d cal__d--bonus" data-d="2026-12-31"></i></div></div>
+<div class="cal__month cal__month--january"><span class="cal__name">January</span><div class="cal__grid"><i class="cal__pad"></i><i class="cal__pad"></i><i class="cal__pad"></i><i class="cal__pad"></i><i class="cal__d" data-d="2027-01-01"></i><i class="cal__d" data-d="2027-01-02"></i><i class="cal__d" data-d="2027-01-03"></i><i class="cal__d" data-d="2027-01-04"></i><i class="cal__d" data-d="2027-01-05"></i><i class="cal__d" data-d="2027-01-06"></i><i class="cal__d" data-d="2027-01-07"></i><i class="cal__d" data-d="2027-01-08"></i><i class="cal__d" data-d="2027-01-09"></i><i class="cal__d" data-d="2027-01-10"></i><i class="cal__d" data-d="2027-01-11"></i><i class="cal__d" data-d="2027-01-12"></i><i class="cal__d" data-d="2027-01-13"></i><i class="cal__d" data-d="2027-01-14"></i><i class="cal__d" data-d="2027-01-15"></i><i class="cal__d" data-d="2027-01-16"></i><i class="cal__d" data-d="2027-01-17"></i><i class="cal__d" data-d="2027-01-18"></i><i class="cal__d" data-d="2027-01-19"></i><i class="cal__d" data-d="2027-01-20"></i><i class="cal__d" data-d="2027-01-21"></i><i class="cal__d cal__d--slow" data-d="2027-01-22"></i><i class="cal__d cal__d--slow" data-d="2027-01-23"></i><i class="cal__d cal__d--slow" data-d="2027-01-24"></i><i class="cal__d cal__d--slow" data-d="2027-01-25"></i><i class="cal__d cal__d--slow" data-d="2027-01-26"></i><i class="cal__d cal__d--slow" data-d="2027-01-27"></i><i class="cal__d cal__d--slow" data-d="2027-01-28"></i><i class="cal__d cal__d--slow" data-d="2027-01-29"></i><i class="cal__d cal__d--slow" data-d="2027-01-30"></i><i class="cal__d cal__d--slow" data-d="2027-01-31"></i></div></div>
+<div class="cal__month cal__month--february"><span class="cal__name">February</span><div class="cal__grid"><i class="cal__d cal__d--slow" data-d="2027-02-01"></i><i class="cal__d cal__d--slow" data-d="2027-02-02"></i><i class="cal__d cal__d--slow" data-d="2027-02-03"></i><i class="cal__d cal__d--slow" data-d="2027-02-04"></i><i class="cal__d cal__d--cny" data-d="2027-02-05"></i></div></div>
+            </div>
+            <div class="cal__keys">
+              <span class="cal__key cal__key--today" data-cal-today-key>Today</span>
+              <span class="cal__key cal__key--bonus">December 31</span>
+              <span class="cal__key cal__key--cny"><b>Feb 5</b> Chinese New Year</span>
+            </div>
+          </div>
+        </div>
 
         <div class="btn-row">
           <a class="btn btn-primary" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20When%20can%20we%20talk%3F" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">
@@ -379,37 +472,48 @@
       </div>
     </section>
 
-    <!-- ==================== A NOTE FROM ANDREI ==================== -->
-    <section class="section section--ink">
+    <!-- ==================== A NOTE FROM ANDREI (A WHATSAPP MESSAGE) ==================== -->
+    <section class="section section--ink section--note">
       <div class="wrap">
-        <div class="note-card">
-          <h2 class="display-md">A note from Andrei</h2>
-          <p class="note-card__body">Thanks for coming on Thursday. If you want to see our costs next to yours, message me on WhatsApp.</p>
-          <p class="note-card__sig">
-            <span class="note-card__name">Andrei, your contact at Mina</span>
-            <span class="note-card__sep" aria-hidden="true">&middot;</span>
-            <a class="note-card__wa" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20When%20can%20we%20talk%3F" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">WhatsApp +1 438 881 3277<span class="sr-only"> (opens in a new tab)</span></a>
-            <span class="note-card__sep" aria-hidden="true">&middot;</span>
-            <a class="note-card__email" href="mailto:info@shipwithmina.com">info@shipwithmina.com</a>
-          </p>
+        <div class="split split--note">
+          <div class="note split__text">
+            <h2 class="display-lg note__title">A note from Andrei</h2>
+            <div class="note__bubble" data-m>
+              <p class="note-card__body">Thanks for coming on Thursday. If you want to see our costs next to yours, message me on WhatsApp.</p>
+            </div>
+            <p class="note-card__sig">
+              <span class="note-card__name">Andrei, your contact at Mina</span>
+              <span class="note-card__sep" aria-hidden="true">&middot;</span>
+              <a class="note-card__wa" href="https://wa.me/14388813277?text=Hi%20Andrei%2C%20I%20was%20at%20the%20Bangkok%20party.%20When%20can%20we%20talk%3F" target="_blank" rel="noopener noreferrer" data-cta="whatsapp">WhatsApp +1 438 881 3277<span class="sr-only"> (opens in a new tab)</span></a>
+              <span class="note-card__sep" aria-hidden="true">&middot;</span>
+              <a class="note-card__email" href="mailto:info@shipwithmina.com">info@shipwithmina.com</a>
+            </p>
+          </div>
+          <!-- The party's Himmapan creature returns (same files as the hero, already loaded) -->
+          <div class="note__art split__pic" aria-hidden="true">
+            <img class="note__clouds note__clouds--l" src="assets/img/himmapan-clouds-left-900.webp" alt="" loading="lazy" decoding="async" width="900" height="463" />
+            <img class="note__clouds note__clouds--r" src="assets/img/himmapan-clouds-right-900.webp" alt="" loading="lazy" decoding="async" width="900" height="463" />
+            <img class="note__creature" src="assets/img/himmapan-creature-900.webp" alt="" loading="lazy" decoding="async" width="900" height="463" />
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== FROM OUR CO-HOSTS (COMPLETE, VISUALLY QUIETER) ==================== -->
-    <section class="section section--midnight section--yellow-top">
+    <section class="section section--midnight section--cohosts">
       <div class="wrap">
         <h2 class="display-lg display-lg--quiet">From our co-hosts</h2>
 
         <div class="cohosts-grid">
           <!-- PowerAds -->
-          <article class="cohost-card">
+          <article class="cohost-card cohost-card--powerads">
             <div class="cohost-card__head">
               <h3 class="sr-only">PowerAds</h3>
               <span class="powerads-lockup powerads-lockup--card" aria-hidden="true">
                 <img src="assets/img/powerads-zeus.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
                 <span class="powerads-wordmark">POW&Sigma;R &Lambda;DS</span>
               </span>
+              <span class="cohost-card__fig" aria-hidden="true">0%</span>
             </div>
             <p class="cohost-card__sub">Your whole top-up goes to ads</p>
             <ul data-m-stagger class="poster-list poster-list--quiet">
@@ -423,10 +527,11 @@
           </article>
 
           <!-- Slash -->
-          <article class="cohost-card">
+          <article class="cohost-card cohost-card--slash">
             <div class="cohost-card__head">
               <h3 class="sr-only">Slash</h3>
               <img class="cohost-card__slash" src="assets/img/slash-white.svg" alt="" width="76" height="24" loading="lazy" decoding="async" />
+              <span class="cohost-card__fig" aria-hidden="true">4.13%</span>
             </div>
             <p class="cohost-card__sub">Earn on the cash you haven't spent yet</p>
             <ul data-m-stagger class="poster-list poster-list--quiet">
@@ -443,10 +548,11 @@
       </div>
     </section>
 
-    <!-- ==================== CLOSING BOX ==================== -->
+    <!-- ==================== CLOSING (THE PARTY SCENE AGAIN) ==================== -->
     <section class="closing-section" id="closing-box">
-      <img class="closing-clouds-left" src="assets/img/clouds-left.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-      <img class="closing-clouds-right" src="assets/img/clouds-right.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="closing-clouds-left" src="assets/img/himmapan-clouds-left-900.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="900" height="463" />
+      <img class="closing-clouds-right" src="assets/img/himmapan-clouds-right-900.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="900" height="463" />
+      <img class="closing-sky" src="assets/img/c1/skyline-720.webp" srcset="assets/img/c1/skyline-720.webp 720w, assets/img/c1/skyline.webp 1200w" sizes="(max-width: 767px) 100vw, 1060px" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1200" height="607" />
       <div class="wrap">
         <div class="closing-box">
           <h2 class="display-xl">Get your costs in writing first.</h2>
@@ -467,6 +573,7 @@
     </section>
 
   </main>
+
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">

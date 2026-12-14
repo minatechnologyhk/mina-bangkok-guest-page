@@ -130,6 +130,15 @@ def main():
     before, rest = page.split(START, 1)
     _, after = rest.split(END, 1)
     new_page = before + block + after
+
+    # The whole photo section (skyline, caption, folder link) stays off the page
+    # while the folder has no pictures, and comes back as soon as it has some.
+    opening = re.search(r'<section class="photo-section"[^>]*>', new_page)
+    if opening:
+        tag = re.sub(r"\s+hidden(?=[\s>])", "", opening.group(0))
+        if not shown:
+            tag = tag[:-1] + " hidden>"
+        new_page = new_page[:opening.start()] + tag + new_page[opening.end():]
     if new_page != page:
         with open(PAGE, "w", encoding="utf-8") as f:
             f.write(new_page)

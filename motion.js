@@ -175,6 +175,20 @@
     });
   });
 
+  /* ---------- c1 pictures: ruler cell order, calendar "today" ---------- */
+  $$('.ruler > i').forEach(function (c, i) { c.style.setProperty('--c', i); });
+  var cal = d.querySelector('.cal');
+  if (cal) {
+    var td = new Date(), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var iso = td.getFullYear() + '-' + p2(td.getMonth() + 1) + '-' + p2(td.getDate()), hit = false;
+    $$('.cal__d', cal).forEach(function (c) {
+      var v = c.getAttribute('data-d');
+      if (v < iso) c.classList.add('is-past');
+      else if (v === iso) { c.classList.add('is-today'); hit = true; }
+    });
+    if (hit) cal.classList.add('has-today');
+  }
+
   /* Day count: re-check at local midnight if the tab stays open. */
   var strip = d.querySelector('[data-m-strip]');
   if (strip) {
