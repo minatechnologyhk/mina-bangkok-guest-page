@@ -405,73 +405,44 @@
 }
 
 /* ==========================================================================
-   STAY IN STOCK: route map, growth bars, unit-cost cut
+   STAY IN STOCK: four illustrated points, growth bars, unit-cost cut
    ========================================================================== */
-.route-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.route-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
 .route-list__item {
-  position: relative;
-  padding-left: 22px;
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  display: grid;
+  grid-template-columns: clamp(92px, 29vw, 152px) 1fr;
+  align-items: center;
+  gap: clamp(14px, 4.5vw, 30px);
+  font-size: 1rem;
+  line-height: 1.45;
   color: var(--text);
+  text-wrap: pretty;
 }
-.route-list__item::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0.5em;
-  width: 10px; height: 10px;
-  background: var(--yellow);
-  border-radius: 2px;
-}
-.route-list__item--cost { color: var(--yellow); font-weight: 700; }
-
-.route-map { margin: 0 -10px; }
-.route-map__svg--wide { display: none !important; }
-@media (min-width: 768px) {
-  .route-map__svg--phone { display: none !important; }
-  .route-map__svg--wide { display: block !important; }
-}
-.route-map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.route-map__arc {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1 7;
-}
-.route-map__arc--de { stroke-width: 2; opacity: 0.8; }
-.route-map__plane { fill: var(--yellow); }
-.route-map__wh rect { fill: var(--bg-midnight); stroke: var(--yellow); stroke-width: 3; }
-.route-map__wh--cn rect { fill: var(--yellow); }
-.route-map { position: relative; container-type: inline-size; }
-.route-map__labels { position: absolute; inset: 0; pointer-events: none; }
-.route-map__label {
-  position: absolute;
-  left: var(--px); top: var(--py);
-  transform: translate(var(--pa), -78%);
-  white-space: nowrap;
-  line-height: 1;
-  text-shadow: 0 0 3px var(--bg-midnight), 0 0 3px var(--bg-midnight), 0 0 6px var(--bg-midnight);
-}
-.route-map__country {
+.route-list svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--ink);
   font-family: var(--font-display);
-  font-size: 7.6cqw;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: var(--text);
+  font-weight: 400;
 }
-.route-map__place {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 5.6cqw;
+.stock-saving { white-space: nowrap; }
+.route-list__item--cost {
   color: var(--yellow);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.35;
 }
-
-@media (min-width: 768px) {
-  .route-map { margin: 0; }
-  .route-map__label { left: var(--wx); top: var(--wy); transform: translate(var(--wa), -78%); }
-  .route-map__country { font-size: 4.75cqw; }
-  .route-map__place { font-size: 3.1cqw; }
+@media (min-width: 700px) {
+  .route-list { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .route-list__item {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 18px;
+    font-size: 1.125rem;
+  }
+  .route-list svg { width: min(90%, 190px); }
+  .route-list__item--cost { font-size: 1.375rem; }
 }
 
 /* Proofs: each one drawn differently */
@@ -851,27 +822,6 @@
   .js:not(.m-off) [data-m-scene="pass"] { transition: transform 700ms var(--m-expo), opacity 400ms var(--m-expo); }
   .js:not(.m-off) [data-m-scene="pass"]:not(.is-in) { transform: translate3d(0, 24px, 0) rotate(-1.5deg); opacity: 0.4; }
 
-  /* Route map: the plane flies the arc (rotation about the arc centre), warehouses land */
-  .js:not(.m-off) .route-map__plane {
-    transform-box: view-box;
-    transform-origin: 282.2px 210.1px;
-    transition: transform 1700ms cubic-bezier(0.3, 0.1, 0.2, 1) 200ms;
-  }
-  .js:not(.m-off) [data-m-scene="route"]:not(.is-in) .route-map__plane { transform: rotate(-89deg); }
-  .js:not(.m-off) .route-map__plane--m { transform-origin: 152.3px 230.1px; }
-  .js:not(.m-off) [data-m-scene="route"]:not(.is-in) .route-map__plane--m { transform: rotate(-79.6deg); }
-  .js:not(.m-off) .route-map__arc { transition: opacity 600ms linear; }
-  .js:not(.m-off) [data-m-scene="route"]:not(.is-in) .route-map__arc { opacity: 0; }
-  .js:not(.m-off) .route-map__wh--ca,
-  .js:not(.m-off) .route-map__wh--de {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    transition: transform 500ms var(--m-expo) 1500ms, opacity 300ms linear 1500ms;
-  }
-  .js:not(.m-off) .route-map__wh--de { transition-delay: 1700ms; }
-  .js:not(.m-off) [data-m-scene="route"]:not(.is-in) .route-map__wh--ca,
-  .js:not(.m-off) [data-m-scene="route"]:not(.is-in) .route-map__wh--de { transform: scale(0.2); opacity: 0; }
-
   /* 10x: the second bar grows to ten times the first */
   .js:not(.m-off) .growth__bar--after { transition: transform 900ms var(--m-expo) 150ms; }
   .js:not(.m-off) [data-m-scene="growth"]:not(.is-in) .growth__bar--after { transform: scaleY(0.1); }
@@ -941,15 +891,11 @@
   .cal__key--cny { flex-wrap: wrap; }
 }
 
-/* ---------- Stock, desktop: the map runs the full width, the list sits under it ---------- */
+/* Stock: one illustration per column on wide screens */
 @media (min-width: 960px) {
   .split--stock { display: block; }
-  .split--stock .split__text { display: contents; }
-  .split--stock .display-lg { max-width: 14em; }
-  .split--stock .route-map { margin: 8px -12px 40px; }
-  .split--stock .route-list { grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 18px; }
-  .split--stock .route-map__country { font-size: 3.65cqw; }
-  .split--stock .route-map__place { font-size: 2.4cqw; }
+  .split--stock .display-lg { margin-bottom: 44px; }
+  .split--stock .route-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Note signature: name on its own line, links below */
