@@ -127,21 +127,21 @@
 
   <main id="main-content">
 
-    <!-- ==================== PHOTO STRIP (COMPACT EMPTY SLOTS FOR EVENT PHOTOS) ==================== -->
+    <!-- ==================== PHOTO STRIP (FILLED AUTOMATICALLY FROM THE GOOGLE DRIVE FOLDER) ==================== -->
     <!--
-      HOW TO ADD EVENT PHOTOS LATER:
-      Replace each `<div class="photo-slot">Photo from the night</div>` with:
-      `<figure class="photo-slot photo-slot--filled"><img src="assets/img/party-1.webp" alt="Guests at Akara Hanuman" loading="lazy" decoding="async" /></figure>`
+      EVENT PHOTOS:
+      The lines between PHOTOS:START and PHOTOS:END are written by scripts/sync_photos.py,
+      which copies the first 8 pictures (in file-name order) from the public Drive folder.
+      Do not edit between the two markers by hand. To change the pictures, change the folder.
     -->
     <section class="photo-section" aria-label="Event photos">
       <div class="wrap">
-        <div class="photo-grid">
-          <div class="photo-slot">Photo from the night</div>
-          <div class="photo-slot">Photo from the night</div>
-          <div class="photo-slot">Photo from the night</div>
-          <div class="photo-slot">Photo from the night</div>
+        <!-- PHOTOS:START -->
+        <!-- PHOTOS:END -->
+        <div class="photo-meta">
+          <p class="photo-caption">Thursday night at Akara Hanuman.</p>
+          <a class="photo-link" href="https://drive.google.com/drive/folders/1rAf9c-27Ga-d-6yE2nGNk2Wu8jtiNqZy" target="_blank" rel="noopener noreferrer">See and download all the photos<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <p class="photo-caption">Thursday night at Akara Hanuman.</p>
       </div>
     </section>
 

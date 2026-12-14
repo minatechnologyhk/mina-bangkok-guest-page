@@ -1,0 +1,48 @@
+name: Sync party photos from Google Drive
+
+# Checks the public Drive folder four times an hour and copies new pictures onto the page.
+# To run it right away: Actions tab > "Sync party photos from Google Drive" > Run workflow.
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: read the folder but do not change the page"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-photos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install picture tools
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+      - name: Copy pictures from the Drive folder
+        run: python3 scripts/sync_photos.py
+      - name: Publish changes
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A index.html assets/img/party
+          if git diff --cached --quiet; then
+            echo "No new pictures. Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update party photos from the Drive folder"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
