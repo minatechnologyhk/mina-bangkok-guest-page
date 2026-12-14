@@ -422,22 +422,25 @@ h3 {
 }
 
 .hero-creature {
-  position: static;
+  position: relative;
+  display: block;
   opacity: 1;
-  height: 112px;
-  width: auto;
+  aspect-ratio: 1440 / 740;
+  width: calc(var(--hero-art-h, 112px) * 1440 / 740);
+  height: auto;
   max-width: 100%;
   margin: -2px auto 4px;
   pointer-events: none;
   user-select: none;
 }
 
-@media (max-width: 767px) and (min-height: 760px) {
-  .hero-creature {
-    width: 100%;
-    height: auto;
-    margin: 0 0 6px;
-  }
+/* Three stacked layers of the same artwork: left clouds, right clouds, creature. */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-eyebrow {
@@ -466,7 +469,7 @@ h3 {
   }
 
   .hero-creature {
-    position: static;
+    position: relative;
     opacity: 1;
     height: auto;
     width: 420px;
@@ -710,6 +713,155 @@ h3 {
 
 .cohost-links a:hover {
   color: var(--yellow);
+}
+
+/* ---------- FIRST SCREEN BREATHING ROOM ----------
+   Looser line spacing and padding above the fold.
+   Phones: the spacing grows with the height of the screen (--hero-flex), so the
+   WhatsApp button still sits whole on the first screen of a short phone.
+   html.m-tall is set once at load (inline script in <head>) on screens 760px or
+   taller; it is not a media query, so nothing jumps when a phone browser hides
+   its toolbars during scrolling. */
+.hero {
+  --hero-flex: clamp(0px, calc((100vh - 640px) * 0.53), 24px);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    --hero-flex: clamp(0px, calc((100svh - 640px) * 0.53), 24px);
+  }
+}
+
+.hero-headline {
+  line-height: 1;
+}
+
+.hero-eyebrow {
+  margin-bottom: 8px;
+}
+
+.hosts-grid {
+  margin-top: calc(10px + var(--hero-flex) / 16);
+}
+
+.host-cell {
+  padding: calc(8px + var(--hero-flex) / 8) 0;
+}
+
+.host-cell__logo {
+  margin-bottom: calc(5px + var(--hero-flex) / 24);
+}
+
+.host-cell p {
+  line-height: 1.36;
+}
+
+.hero-ctas {
+  margin-top: calc(12px + var(--hero-flex) / 16);
+}
+
+.hero-meta {
+  margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+  /* Smaller artwork on phones pays for the extra spacing. */
+  .hero-creature {
+    --hero-art-h: 88px;
+  }
+
+  /* Tall phone screens: room to spare, so open it up further. */
+  .m-tall .hero-creature {
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .m-tall .hero-eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .m-tall .hosts-grid {
+    margin-top: 16px;
+  }
+
+  .m-tall .host-cell {
+    padding: 13px 0;
+  }
+
+  .m-tall .host-cell__logo {
+    margin-bottom: 7px;
+  }
+
+  .m-tall .host-cell p {
+    line-height: 1.4;
+  }
+
+  .m-tall .hero-ctas {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .host-cell {
+    padding: 14px 0;
+  }
+
+  .host-cell__logo {
+    margin-bottom: 8px;
+  }
+
+  .host-cell p {
+    line-height: 1.45;
+  }
+
+  .hero-headline {
+    line-height: 0.98;
+  }
+
+  .hosts-grid {
+    margin-top: 28px;
+  }
+
+  .hero-ctas {
+    margin-top: 22px;
+  }
+
+  .hero-meta {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 860px) {
+  .host-cell {
+    padding: 22px 24px 22px 0;
+  }
+
+  .host-cell:nth-child(2),
+  .host-cell:nth-child(3) {
+    padding-left: 24px;
+  }
+
+  .host-cell:last-child {
+    padding-right: 0;
+  }
+
+  .host-cell__logo {
+    margin-bottom: 12px;
+  }
+
+  .host-cell p {
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hosts-grid {
+    margin-top: 36px;
+  }
 }
 
 /* ---------- COMPACT PHOTO STRIP ---------- */

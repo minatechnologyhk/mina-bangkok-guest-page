@@ -31,7 +31,7 @@
   <link rel="preload" href="assets/fonts/DMSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="motion.css" />
-  <script>(function(h,w){h.classList.add('js');(w.mDays=function(){var t=new Date(),n=Math.round((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n<0)h.classList.add('m-expired');else h.style.setProperty('--m-days','"\\0000a0\\0000b7\\0000a0'+(n?n+(n>1?' days':' day')+' left':'Last day')+'"')})();setTimeout(function(){w.mOK||h.classList.add('m-off')},3000)})(document.documentElement,window)</script>
+  <script>(function(h,w){h.classList.add('js');if(w.innerHeight>=760)h.classList.add('m-tall');(w.mDays=function(){var t=new Date(),n=Math.round((new Date(2026,11,31)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);if(n<0)h.classList.add('m-expired');else h.style.setProperty('--m-days','"\\0000a0\\0000b7\\0000a0'+(n?n+(n>1?' days':' day')+' left':'Last day')+'"')})();setTimeout(function(){w.mOK||h.classList.add('m-off')},3000)})(document.documentElement,window)</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,15 +60,22 @@
     <div class="wrap">
 
       <div class="hero-stage">
-        <!-- Himmapan creature line art from the Bangkok party poster -->
-        <img
-          class="hero-creature"
-          src="assets/img/himmapan-hero-900.webp"
-          srcset="assets/img/himmapan-hero-900.webp 900w, assets/img/himmapan-hero.webp 1440w"
-          sizes="(max-width: 700px) 220px, 520px"
-          width="1440" height="740" fetchpriority="high" decoding="async"
-          alt="Himmapan creature artwork from the Bangkok Ecom 1% Closing Party"
-        />
+        <!-- Himmapan creature line art from the Bangkok party poster.
+             Same artwork, cut into three stacked layers so the creature and the clouds can move separately. -->
+        <div class="hero-creature" role="img" aria-label="Himmapan creature artwork from the Bangkok Ecom 1% Closing Party">
+          <img class="hero-art hero-art--clouds-l" alt=""
+            src="assets/img/himmapan-clouds-left-900.webp"
+            srcset="assets/img/himmapan-clouds-left-900.webp 900w, assets/img/himmapan-clouds-left.webp 1440w"
+            sizes="(max-width: 700px) 220px, 520px" width="1440" height="740" decoding="async" />
+          <img class="hero-art hero-art--clouds-r" alt=""
+            src="assets/img/himmapan-clouds-right-900.webp"
+            srcset="assets/img/himmapan-clouds-right-900.webp 900w, assets/img/himmapan-clouds-right.webp 1440w"
+            sizes="(max-width: 700px) 220px, 520px" width="1440" height="740" decoding="async" />
+          <img class="hero-art hero-art--creature" alt=""
+            src="assets/img/himmapan-creature-900.webp"
+            srcset="assets/img/himmapan-creature-900.webp 900w, assets/img/himmapan-creature.webp 1440w"
+            sizes="(max-width: 700px) 220px, 520px" width="1440" height="740" fetchpriority="high" decoding="async" />
+        </div>
 
         <p class="hero-eyebrow">For guests of the Bangkok Ecom 1% Closing Party</p>
         <h1 class="display-xl hero-headline">More cash for your ads, from the three hosts of the Bangkok party.</h1>

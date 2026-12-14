@@ -74,9 +74,25 @@ a:focus-visible {
   .js .hero .host-cell:nth-child(2) { --m-i: 1; }
   .js .hero .host-cell:nth-child(3) { --m-i: 2; }
 
-  /* Creature: one slow, shallow breath after the entrance, under 5s, then still. */
-  .js .hero-creature.m-float {
-    animation: m-float 2.2s ease-in-out 2 alternate; /* 4.4s total, then still (WCAG 2.2.2) */
+  /* Hero artwork: after the entrance, the three layers keep moving slowly.
+     The creature hovers, the clouds drift sideways at different speeds.
+     Paused while the artwork is off screen (.m-rest, set by motion.js). */
+  .js:not(.m-off) .hero-creature.m-float .hero-art {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .js:not(.m-off) .hero-creature.m-float .hero-art--creature {
+    transform-origin: 50% 100%;
+    animation: m-art-hover 5.6s ease-in-out infinite alternate;
+  }
+  .js:not(.m-off) .hero-creature.m-float .hero-art--clouds-l {
+    animation: m-art-drift-l 9s ease-in-out infinite alternate;
+  }
+  .js:not(.m-off) .hero-creature.m-float .hero-art--clouds-r {
+    animation: m-art-drift-r 11.5s ease-in-out infinite alternate;
+  }
+  .js .hero-creature.m-rest .hero-art {
+    animation-play-state: paused;
   }
 
   /* ---------- Scroll reveals ----------
@@ -113,9 +129,19 @@ a:focus-visible {
 @keyframes m-host { from { opacity: 0.92; transform: translate3d(0, 4px, 0); } }
 @keyframes m-headline { from { opacity: 0.3; transform: translate3d(0, 14px, 0); } }
 @keyframes m-creature-in { from { opacity: 0; transform: scale(1.04); } }
-@keyframes m-float {
+/* Hero artwork loops. Each starts from the resting position, so there is no jump
+   when it begins. Distances are a share of the artwork size, so they scale with it. */
+@keyframes m-art-hover {
+  from { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  to   { transform: translate3d(0, -4%, 0) rotate(1.1deg) scale(1.02); }
+}
+@keyframes m-art-drift-l {
   from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(0, -5px, 0); }
+  to   { transform: translate3d(-5%, 2%, 0); }
+}
+@keyframes m-art-drift-r {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(5.5%, -2.5%, 0); }
 }
 
 /* =====================================================================

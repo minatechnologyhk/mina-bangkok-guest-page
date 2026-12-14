@@ -98,9 +98,17 @@
     });
   }
 
-  /* ---------- Creature: one 4.4s float after the entrance, then still ---------- */
+  /* ---------- Hero artwork: creature hovers, clouds drift (after the entrance) ----------
+     Starts once the entrance has landed. Paused while the artwork is off screen. */
   var creature = d.querySelector('.hero-creature');
-  if (creature && !reduce) setTimeout(function () { creature.classList.add('m-float'); }, 900);
+  if (creature && !reduce) {
+    setTimeout(function () { creature.classList.add('m-float'); }, 900);
+    if ('IntersectionObserver' in w) {
+      new IntersectionObserver(function (es) {
+        creature.classList.toggle('m-rest', !es[es.length - 1].isIntersecting);
+      }).observe(creature);
+    }
+  }
 
   /* ---------- Phone sticky bar ----------
      Visible whenever no in-page button pair (#hero-ctas, any .btn-row, the
