@@ -901,3 +901,8 @@
 /* Note signature: name on its own line, links below */
 .section--note .note-card__name { flex-basis: 100%; }
 .section--note .note-card__sig > .note-card__sep:first-of-type { display: none; }
+
+/* Note: round photo of Andrei beside his name */
+.section--note .note-card__sig { position: relative; padding-left: 92px; min-height: 76px; align-content: center; }
+.section--note .note-card__sep { display: none; }
+.note__avatar { position: absolute; left: 0; top: 0; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); }
